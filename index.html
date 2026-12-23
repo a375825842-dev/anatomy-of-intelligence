@@ -531,9 +531,9 @@
       this.t = 0; this.accum = 0; this.sparks = [];
       const f = x => 0.90 * x * x, df = x => 1.80 * x;
       this.lanes = [
-        { name: '太小 · η = 0.03', sub: '步幅过短 · 慢如蜗牛', lr: 0.03, colKey: 'cPrimary', zOff: -1.55, x: -1.72, visX: -1.72, prevX: -1.72, hopT: 1, trail: [-1.72], f, df },
-        { name: '刚好 · η = 0.22', sub: '步幅恰当 · 丝滑收敛', lr: 0.22, colKey: 'cMint',    zOff:  0.00, x: -1.72, visX: -1.72, prevX: -1.72, hopT: 1, trail: [-1.72], f, df },
-        { name: '太大 · η = 1.03', sub: '步幅过猛 · 撞壁发散', lr: 1.03, colKey: 'cRose',    zOff:  1.55, x: -1.72, visX: -1.72, prevX: -1.72, hopT: 1, trail: [-1.72], f, df },
+        { name: '太小 · η = 0.03', sub: '步幅过短 · 慢如蜗牛', lr: 0.03, colKey: 'cPrimary', slot: -1, x: -1.72, visX: -1.72, prevX: -1.72, hopT: 1, trail: [-1.72], f, df },
+        { name: '刚好 · η = 0.22', sub: '步幅恰当 · 丝滑收敛', lr: 0.22, colKey: 'cMint',    slot:  0, x: -1.72, visX: -1.72, prevX: -1.72, hopT: 1, trail: [-1.72], f, df },
+        { name: '太大 · η = 1.03', sub: '步幅过猛 · 撞壁发散', lr: 1.03, colKey: 'cRose',    slot:  1, x: -1.72, visX: -1.72, prevX: -1.72, hopT: 1, trail: [-1.72], f, df },
       ];
       this.schedStep = 0; this.schedX = -1.68; this.schedTrail = [{ x: -1.68, ep: 0 }];
     },
@@ -553,7 +553,7 @@
             const nx = clamp(L.x - L.lr * L.df(L.x), -2.02, 2.02);
             L.x = nx; L.hopT = 0; L.trail.push(nx);
             if (L.lr > 0.8 && L.trail.length > 1) {
-              for (let s = 0; s < 7; s++) this.sparks.push({ x: nx, y: L.f(nx), z: L.zOff, vx: (Math.random() - 0.5) * 1.8, vy: Math.random() * 1.6, vz: (Math.random() - 0.5) * 0.9, life: 1, colKey: L.colKey });
+              for (let s = 0; s < 7; s++) this.sparks.push({ x: nx, y: L.f(nx), z: 0, slot: L.slot, vx: (Math.random() - 0.5) * 1.8, vy: Math.random() * 1.6, vz: (Math.random() - 0.5) * 0.9, life: 1, colKey: L.colKey });
             }
           }
         }
@@ -584,69 +584,91 @@
       const sc = Math.min(w, h) * 0.155 * lerp(1, wide ? 0.78 : 0.70, defShift);
 
       if (this.sub === 'race') {
-        const yaw = -0.34 + Math.sin(this.t * 0.25) * 0.16;
-        const pitch = 0.26 + Math.cos(this.t * 0.2) * 0.04;
-        const pr = (x, y, z) => proj3D(x * 1.15, y * 0.65 - 0.95, z * 1.15, yaw, pitch, cx, cy, sc, 10.5);
+        const yaw = -0.22 + Math.sin(this.t * 0.24) * 0.09;
+        const pitch = 0.22;
+        const stack = w < 700 && defShift < 0.3;
+        const stageSpan = Math.min(w - (wide && defShift > 0.3 ? 420 : 60), 1120);
+        const colStep = stack ? 0 : stageSpan / 3;
+        const localSc = stack
+          ? Math.min(w * 0.14, 72)
+          : Math.min(colStep * 0.195, h * 0.125) * lerp(1, wide ? 0.90 : 0.78, defShift);
 
-        spotlight(ctx, cx, cy - 30, Math.min(w, h) * 0.55, P.cMint, 0.12, 0.06);
+        const stageCenter = slot => stack
+          ? { sx: w * 0.5, sy: 175 + (slot + 1) * (h - 330) / 2.2 }
+          : { sx: cx + slot * colStep, sy: cy + 8 };
 
-        // Floor perspective grid
-        ctx.strokeStyle = P.grid; ctx.lineWidth = 1;
-        for (let gx = -2.2; gx <= 2.21; gx += 0.55) { const a = pr(gx, 0, -2.1), b = pr(gx, 0, 2.1); ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke(); }
-        for (let gz = -2.1; gz <= 2.11; gz += 0.525) { const a = pr(-2.2, 0, gz), b = pr(2.2, 0, gz); ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke(); }
-
-        // Render 3 sculptural extruded parabolic energy ribbons (back -> front)
-        for (const L of this.lanes) {
+        // Draw 3 completely separated museum-triptych 3D parabolic valleys!
+        this.lanes.forEach(L => {
+          const scC = stageCenter(L.slot);
+          const pr = (x, y, z) => proj3D(x * 1.05, y * 0.72 - 1.15, z, yaw, pitch, scC.sx, scC.sy, localSc, 9.8);
           const rgb = P[L.colKey];
+
+          spotlight(ctx, scC.sx, scC.sy - 14, localSc * 2.4, rgb, 0.14, 0.07);
+
+          // Delicate local stage floor grid
+          ctx.strokeStyle = P.grid; ctx.lineWidth = 0.9;
+          for (let gx = -2.0; gx <= 2.01; gx += 1.0) { const a = pr(gx, -0.1, -0.8), b = pr(gx, -0.1, 0.8); ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke(); }
+          for (let gz = -0.8; gz <= 0.81; gz += 0.4) { const a = pr(-2.0, -0.1, gz), b = pr(2.0, -0.1, gz); ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke(); }
+
           // 9 parallel translucent ribbon strands
           for (let r = -4; r <= 4; r++) {
-            const dz = r * 0.105, edge = 1 - Math.abs(r) / 4.8;
+            const dz = r * 0.125, edge = 1 - Math.abs(r) / 4.8;
             ctx.beginPath();
-            for (let i = 0; i <= 58; i++) {
-              const x = -2.05 + (i / 58) * 4.1;
-              const p = pr(x, L.f(x), L.zOff + dz);
+            for (let i = 0; i <= 54; i++) {
+              const x = -2.0 + (i / 54) * 4.0;
+              const p = pr(x, L.f(x), dz);
               if (i === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
             }
-            ctx.strokeStyle = rgba(rgb, (r === 0 ? 0.90 : 0.24 * edge));
-            ctx.lineWidth = r === 0 ? 2.4 : 0.9;
+            ctx.strokeStyle = rgba(rgb, r === 0 ? 0.94 : 0.24 * edge);
+            ctx.lineWidth = r === 0 ? 2.6 : 0.9;
             ctx.stroke();
           }
 
           // Emerald minimum beacon ring at x = 0
-          const pm = pr(0, 0, L.zOff);
-          ctx.strokeStyle = rgba(P.cMint, 0.55 + Math.sin(this.t * 3.5) * 0.25); ctx.lineWidth = 1.4;
-          ctx.beginPath(); ctx.arc(pm.sx, pm.sy, 7 * pm.p, 0, Math.PI * 2); ctx.stroke();
+          const pm = pr(0, 0, 0);
+          ctx.strokeStyle = rgba(P.cMint, 0.58 + Math.sin(this.t * 3.5) * 0.22); ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.arc(pm.sx, pm.sy, 6.5 * pm.p, 0, Math.PI * 2); ctx.stroke();
 
-          // Luminous ballistic hop arcs between consecutive steps!
+          // Luminous ballistic hop arcs
           ctx.save(); if (!isLight) ctx.globalCompositeOperation = 'lighter';
           for (let k = 1; k < L.trail.length; k++) {
             const a = L.trail[k - 1], b = L.trail[k];
-            const pa = pr(a, L.f(a), L.zOff), pb = pr(b, L.f(b), L.zOff);
-            const hopH = Math.min(1.15, Math.abs(b - a) * 0.42);
-            const pmArc = pr((a + b) * 0.5, Math.max(L.f(a), L.f(b)) + hopH, L.zOff);
+            const pa = pr(a, L.f(a), 0), pb = pr(b, L.f(b), 0);
+            const hopH = Math.min(1.05, Math.abs(b - a) * 0.38);
+            const pmArc = pr((a + b) * 0.5, Math.max(L.f(a), L.f(b)) + hopH, 0);
             const age = k / L.trail.length;
-            ctx.strokeStyle = rgba(rgb, 0.25 + age * 0.65); ctx.lineWidth = 1.2 + age * 1.4;
+            ctx.strokeStyle = rgba(rgb, 0.28 + age * 0.65); ctx.lineWidth = 1.2 + age * 1.4;
             ctx.beginPath(); ctx.moveTo(pa.sx, pa.sy); ctx.quadraticCurveTo(pmArc.sx, pmArc.sy, pb.sx, pb.sy); ctx.stroke();
           }
           ctx.restore();
 
           // Moving glowing comet bead
-          const hopLift = Math.sin(L.hopT * Math.PI) * Math.min(0.6, Math.abs(L.x - L.prevX) * 0.35);
-          const curP = pr(L.visX, L.f(L.visX) + hopLift, L.zOff);
-          glowDot(ctx, curP.sx, curP.sy, 5.2 * curP.p, rgb);
+          const hopLift = Math.sin(L.hopT * Math.PI) * Math.min(0.55, Math.abs(L.x - L.prevX) * 0.32);
+          const curP = pr(L.visX, L.f(L.visX) + hopLift, 0);
+          glowDot(ctx, curP.sx, curP.sy, Math.max(4.4, 5.2 * curP.p), rgb);
 
-          // Crisp floating label above outer crest
-          const lblP = pr(1.62, L.f(1.62) + 0.46, L.zOff);
-          ctx.font = '600 12.5px -apple-system, "PingFang SC", sans-serif'; ctx.textAlign = 'left';
-          ctx.fillStyle = rgba(rgb, 0.96); ctx.fillText(L.name, lblP.sx + 8, lblP.sy);
-          ctx.font = '12px ui-monospace, Menlo, monospace'; ctx.fillStyle = P.muted;
-          ctx.fillText(`Loss ${L.f(L.x).toFixed(2)}`, lblP.sx + 8, lblP.sy + 16);
-        }
+          // Crisp centered header & readout cleanly separated BELOW/ABOVE its own valley
+          const topY = stack ? scC.sy - localSc * 2.1 : scC.sy - localSc * 2.18;
+          const botY = scC.sy + localSc * 1.38;
+          ctx.textAlign = 'center';
+          ctx.font = '600 14px -apple-system, "PingFang SC", sans-serif';
+          ctx.fillStyle = rgba(rgb, 0.98);
+          ctx.fillText(L.name, scC.sx, topY);
+          if (!stack) {
+            ctx.font = '12px -apple-system, "PingFang SC", sans-serif';
+            ctx.fillStyle = P.muted;
+            ctx.fillText(L.sub, scC.sx, topY + 18);
+          }
+          ctx.font = '600 12px ui-monospace, Menlo, monospace';
+          ctx.fillStyle = P.muted;
+          ctx.fillText(`Loss ${L.f(L.x).toFixed(2)}  ·  步数 ${L.trail.length - 1}`, scC.sx, botY);
+        });
 
         // Bounce explosion sparks for diverging lane!
         ctx.save(); if (!isLight) ctx.globalCompositeOperation = 'lighter';
         for (const s of this.sparks) {
-          const ps = pr(s.x, s.y, s.z);
+          const scC = stageCenter(s.slot ?? 1);
+          const ps = proj3D(s.x * 1.05, s.y * 0.72 - 1.15, s.z, yaw, pitch, scC.sx, scC.sy, localSc, 9.8);
           ctx.fillStyle = rgba(P[s.colKey], s.life);
           ctx.beginPath(); ctx.arc(ps.sx, ps.sy, 2.4 * s.life, 0, Math.PI * 2); ctx.fill();
         }
@@ -1090,13 +1112,13 @@
       if (this.sub === 'conv') {
         // Genuine 3D Isometric Stacked Hologram! (Input slab -> Floating Kernel -> Output slab)
         const S = this.S, inner = S - 2, kx = 1 + (this.scanPos % inner), ky = 1 + Math.floor(this.scanPos / inner);
-        const yaw = -0.58 + Math.sin(this.t * 0.25) * 0.12, pitch = 0.22;
-        const pr = (u, v, z) => proj3D(z, (v - 0.5) * 2.15 * -1, (u - 0.5) * 2.15, yaw, pitch, cx, cy, sc, 10.0);
+        const yaw = -0.78 + Math.sin(this.t * 0.22) * 0.08, pitch = 0.22;
+        const pr = (u, v, z) => proj3D(z, (v - 0.5) * 2.1 * -1, (u - 0.5) * 2.1, yaw, pitch, cx, cy, sc * 0.92, 10.5);
 
         spotlight(ctx, cx, cy, Math.min(w, h) * 0.52, P.cPrimary, 0.15, 0.08);
 
-        // Slab 1 (Input 18x18 pixel matrix) at z = -1.75
-        const zIn = -1.75, zMid = 0.0, zOut = 1.75;
+        // Slab 1 (Input 18x18 pixel matrix) at z = -2.25, Output at z = +2.25
+        const zIn = -2.25, zMid = 0.0, zOut = 2.25;
         for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
           const v = this.img[y][x];
           const p0 = pr(x / S, y / S, zIn), p1 = pr((x + 0.92) / S, y / S, zIn);
