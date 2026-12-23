@@ -6,30 +6,30 @@
   <title>智能涌现 · 学习率、大模型与机器视觉 | Anatomy of Intelligence</title>
   <style>
     :root {
-      --background: #060911;
-      --card: #0f1524;
-      --border: #253049;
-      --foreground: #eef2fa;
-      --muted-foreground: #96a4c2;
-      --primary: #5cd4ff;
-      --primary-foreground: #061018;
-      --warm: #f5b961;
+      --background: #05070e;
+      --card: #0c1220;
+      --border: #23304b;
+      --foreground: #f0f4fc;
+      --muted-foreground: #94a4c4;
+      --primary: #5cd8ff;
+      --primary-foreground: #051018;
+      --warm: #f8be62;
       --rose: #fb7185;
-      --mint: #34d399;
+      --mint: #34e0a1;
       --violet: #b694ff;
     }
     html.light {
-      --background: #f5f2eb;
-      --card: #fcfaf5;
-      --border: #d8d0c0;
-      --foreground: #171614;
-      --muted-foreground: #625d52;
+      --background: #f5f1e8;
+      --card: #fcfaf4;
+      --border: #d5cbb8;
+      --foreground: #171512;
+      --muted-foreground: #625c50;
       --primary: #146c94;
       --primary-foreground: #fffaf4;
-      --warm: #b86c0c;
+      --warm: #b96a0b;
       --rose: #c4304a;
-      --mint: #0e805a;
-      --violet: #6d3fb5;
+      --mint: #0e825c;
+      --violet: #6c3eb5;
     }
     *, ::before, ::after { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
     html, body {
@@ -46,42 +46,34 @@
     .serif { font-family: "Georgia", "Songti SC", "STSong", "Noto Serif CJK SC", "Times New Roman", serif; }
     .mono { font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
     .glass-panel {
-      background: color-mix(in srgb, var(--card) 76%, transparent);
-      backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
-      border: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
+      background: color-mix(in srgb, var(--card) 72%, transparent);
+      backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+      border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
     }
     .glass-pill {
-      background: color-mix(in srgb, var(--card) 64%, transparent);
-      backdrop-filter: blur(14px) saturate(135%); -webkit-backdrop-filter: blur(14px) saturate(135%);
-      border: 1px solid color-mix(in srgb, var(--border) 66%, transparent);
+      background: color-mix(in srgb, var(--card) 60%, transparent);
+      backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
+      border: 1px solid color-mix(in srgb, var(--border) 62%, transparent);
     }
-    .btn-active {
-      background: var(--primary) !important;
-      color: var(--primary-foreground) !important;
-      border-color: var(--primary) !important;
-    }
+    .btn-active { background: var(--primary) !important; color: var(--primary-foreground) !important; border-color: var(--primary) !important; }
     .hidden { display: none !important; }
     canvas#stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
     .film-grain {
-      position: fixed; inset: 0; pointer-events: none; z-index: 4; opacity: 0.03;
+      position: fixed; inset: 0; pointer-events: none; z-index: 4; opacity: 0.032;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
     .cinema-scrim {
       position: fixed; inset: 0; pointer-events: none; z-index: 6;
-      background: linear-gradient(to bottom, color-mix(in srgb, var(--background) 62%, transparent) 0%, transparent 16%, transparent 72%, color-mix(in srgb, var(--background) 84%, transparent) 100%);
+      background: linear-gradient(to bottom, color-mix(in srgb, var(--background) 60%, transparent) 0%, transparent 15%, transparent 74%, color-mix(in srgb, var(--background) 85%, transparent) 100%);
     }
     .letterbox-bar {
       position: fixed; left: 0; right: 0; height: 0; z-index: 8; pointer-events: none;
       background: color-mix(in srgb, var(--background) 92%, black 8%);
       transition: height 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    body.letterbox .letterbox-bar { height: 24px; }
-    #curtain {
-      position: fixed; inset: 0; z-index: 18; pointer-events: none;
-      background: var(--background); opacity: 0; transition: opacity 0.42s ease;
-    }
+    body.letterbox .letterbox-bar { height: 22px; }
+    #curtain { position: fixed; inset: 0; z-index: 18; pointer-events: none; background: var(--background); opacity: 0; transition: opacity 0.42s ease; }
 
-    /* Top Header */
     header {
       position: fixed; top: 0; left: 0; right: 0; z-index: 30;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -107,25 +99,12 @@
     .speaking .eq-bar:nth-child(2) { animation: eqBar 0.55s ease-in-out 0.15s infinite; }
     .speaking .eq-bar:nth-child(3) { animation: eqBar 0.8s ease-in-out 0.28s infinite; }
     @keyframes eqBar { 0%,100% { height: 4px; } 50% { height: 12px; } }
+    #voice-panel { position: absolute; top: 42px; right: 0; width: 264px; padding: 14px; border-radius: 16px; display: flex; flex-direction: column; gap: 10px; font-size: 12px; z-index: 50; }
+    #voice-panel select { width: 100%; background: var(--background); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; font-size: 12px; outline: none; }
 
-    /* Voice popover */
-    #voice-panel {
-      position: absolute; top: 42px; right: 0; width: 264px; padding: 14px; border-radius: 16px;
-      display: flex; flex-direction: column; gap: 10px; font-size: 12px; z-index: 50;
-    }
-    #voice-panel select {
-      width: 100%; background: var(--background); border: 1px solid var(--border);
-      border-radius: 8px; padding: 6px 8px; font-size: 12px; outline: none;
-    }
+    #corner-label { position: fixed; top: 64px; left: 20px; z-index: 20; pointer-events: none; max-width: 300px; transition: opacity 0.55s ease; opacity: 0; }
+    .sub-shadow { text-shadow: 0 2px 20px color-mix(in srgb, var(--background) 96%, transparent), 0 0 8px color-mix(in srgb, var(--background) 88%, transparent); }
 
-    /* Corner label */
-    #corner-label {
-      position: fixed; top: 64px; left: 20px; z-index: 20; pointer-events: none;
-      max-width: 290px; transition: opacity 0.55s ease; opacity: 0;
-    }
-    .sub-shadow { text-shadow: 0 2px 18px color-mix(in srgb, var(--background) 96%, transparent), 0 0 6px color-mix(in srgb, var(--background) 88%, transparent); }
-
-    /* Opening / Definition / Outro Overlay */
     #intertitle {
       position: fixed; inset: 0; z-index: 22;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -134,66 +113,54 @@
     }
     #intertitle.off { opacity: 0; transform: translateY(-10px) scale(0.985); }
     #intertitle-card { display: flex; flex-direction: column; align-items: center; max-width: 680px; }
-    #intertitle-kicker { font-size: 12px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--muted-foreground); margin-bottom: 10px; }
-    #intertitle-main { font-size: clamp(2.1rem, 5.8vw, 3.7rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.12; }
-    #intertitle-sub { font-size: clamp(0.92rem, 1.8vw, 1.12rem); color: var(--muted-foreground); margin-top: 12px; line-height: 1.65; max-width: 540px; }
+    #intertitle-kicker { font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted-foreground); margin-bottom: 10px; }
+    #intertitle-main { font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; }
+    #intertitle-sub { font-size: clamp(0.95rem, 1.8vw, 1.14rem); color: var(--muted-foreground); margin-top: 12px; line-height: 1.65; max-width: 540px; }
     #intertitle-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; pointer-events: auto; }
     .hero-btn {
       padding: 10px 24px; border-radius: 999px; font-size: 14px; font-weight: 500;
       display: inline-flex; align-items: center; gap: 8px;
       background: var(--primary); color: var(--primary-foreground);
-      box-shadow: 0 10px 28px -8px color-mix(in srgb, var(--primary) 45%, transparent);
+      box-shadow: 0 10px 30px -6px color-mix(in srgb, var(--primary) 50%, transparent);
     }
     .hero-btn-alt { padding: 10px 18px; border-radius: 999px; font-size: 14px; color: var(--foreground); }
 
-    /* Non-overlapping editorial Definition Card layout */
-    #intertitle.def-mode {
-      align-items: center; justify-content: flex-start; padding-top: 72px; text-align: left;
-    }
+    /* Non-overlapping editorial side plaque for Definition cards */
+    #intertitle.def-mode { align-items: center; justify-content: flex-start; padding-top: 72px; text-align: left; }
     #intertitle.def-mode #intertitle-card {
-      max-width: 380px; width: 100%; align-items: flex-start; padding: 18px 20px; border-radius: 20px;
-      background: color-mix(in srgb, var(--card) 82%, transparent);
-      backdrop-filter: blur(20px) saturate(140%); -webkit-backdrop-filter: blur(20px) saturate(140%);
-      border: 1px solid color-mix(in srgb, var(--border) 76%, transparent);
-      box-shadow: 0 14px 36px color-mix(in srgb, var(--background) 48%, transparent);
+      max-width: 375px; width: 100%; align-items: flex-start; padding: 20px 22px; border-radius: 20px;
+      background: color-mix(in srgb, var(--card) 78%, transparent);
+      backdrop-filter: blur(22px) saturate(145%); -webkit-backdrop-filter: blur(22px) saturate(145%);
+      border: 1px solid color-mix(in srgb, var(--border) 74%, transparent);
+      box-shadow: 0 16px 40px color-mix(in srgb, var(--background) 52%, transparent);
     }
     #intertitle.def-mode #intertitle-main { font-size: 1.55rem; line-height: 1.25; }
     #intertitle.def-mode #intertitle-kicker { letter-spacing: 0.18em; margin-bottom: 6px; }
     #intertitle-def-box { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; width: 100%; }
     .def-core { font-size: 14px; font-weight: 500; line-height: 1.58; color: var(--foreground); }
-    .def-analogy { font-size: 12.5px; line-height: 1.6; color: var(--muted-foreground); }
+    .def-analogy { font-size: 12.5px; line-height: 1.62; color: var(--muted-foreground); }
     .def-key { padding-top: 8px; border-top: 1px solid var(--border); font-size: 12px; color: var(--primary); }
 
     @media (min-width: 768px) {
       header { padding: 14px 24px 8px; }
       #corner-label { left: 32px; top: 68px; }
-      #intertitle.def-mode { align-items: flex-start; justify-content: center; padding-top: 0; padding-bottom: 88px; padding-left: 48px; }
-      #intertitle.def-mode #intertitle-card { max-width: 375px; padding: 22px 24px; }
+      #intertitle.def-mode { align-items: flex-start; justify-content: center; padding-top: 0; padding-bottom: 90px; padding-left: 48px; }
+      #intertitle.def-mode #intertitle-card { max-width: 365px; padding: 22px 24px; }
       #intertitle.def-mode #intertitle-main { font-size: 1.85rem; }
     }
-    @media (min-width: 1120px) {
-      #intertitle.def-mode { padding-left: 72px; }
-      #intertitle.def-mode #intertitle-card { max-width: 400px; }
-    }
+    @media (min-width: 1120px) { #intertitle.def-mode { padding-left: 68px; } #intertitle.def-mode #intertitle-card { max-width: 390px; } }
 
-    /* Cinema Bottom Bar */
     #cinema-bottom {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
       display: flex; flex-direction: column; align-items: center; gap: 10px;
       padding: 0 16px 18px; pointer-events: none;
     }
-    #subtitle-wrap { max-width: 780px; text-align: center; transition: opacity 0.42s ease, transform 0.42s ease; padding: 2px 12px; }
+    #subtitle-wrap { max-width: 790px; text-align: center; transition: opacity 0.4s ease, transform 0.4s ease; padding: 2px 12px; }
     #subtitle-wrap.hidden-sub { opacity: 0; transform: translateY(8px); }
-    #sub-zh { font-size: clamp(0.95rem, 2.0vw, 1.25rem); font-weight: 500; line-height: 1.45; }
+    #sub-zh { font-size: clamp(0.95rem, 2.0vw, 1.24rem); font-weight: 500; line-height: 1.45; }
     #sub-en { font-size: 12px; color: var(--muted-foreground); margin-top: 2px; }
-    .timeline-bar {
-      pointer-events: auto; width: 100%; max-width: 920px; border-radius: 999px;
-      padding: 7px 14px; display: flex; align-items: center; gap: 10px;
-    }
-    .tl-btn {
-      width: 28px; height: 28px; border-radius: 999px; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center; color: var(--muted-foreground);
-    }
+    .timeline-bar { pointer-events: auto; width: 100%; max-width: 920px; border-radius: 999px; padding: 7px 14px; display: flex; align-items: center; gap: 10px; }
+    .tl-btn { width: 28px; height: 28px; border-radius: 999px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: var(--muted-foreground); }
     .tl-btn:hover { color: var(--foreground); background: var(--background); }
     .tl-play { width: 32px; height: 32px; background: var(--primary); color: var(--primary-foreground); }
     .tl-play:hover { background: var(--primary); opacity: 0.9; color: var(--primary-foreground); }
@@ -208,12 +175,7 @@
     }
     .shot-seg:hover .shot-tip { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* Explore Mode Dock */
-    #explore-dock {
-      position: fixed; bottom: 18px; left: 0; right: 0; z-index: 30;
-      display: flex; flex-direction: column; align-items: center; gap: 8px;
-      padding: 0 12px; pointer-events: none;
-    }
+    #explore-dock { position: fixed; bottom: 18px; left: 0; right: 0; z-index: 30; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 12px; pointer-events: none; }
     #explore-dock > * { pointer-events: auto; }
     .chip-bar { display: flex; align-items: center; gap: 4px; padding: 6px 10px; border-radius: 16px; max-width: 100%; overflow-x: auto; flex-wrap: nowrap; }
     .chip { padding: 5px 11px; border-radius: 999px; font-size: 12px; white-space: nowrap; color: var(--muted-foreground); border: 1px solid transparent; }
@@ -223,11 +185,7 @@
     input[type="range"]::-webkit-slider-runnable-track { height: 3px; border-radius: 99px; background: color-mix(in srgb, var(--muted-foreground) 35%, transparent); }
     input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; margin-top: -4.5px; border-radius: 50%; background: var(--primary); border: 2px solid var(--card); }
 
-    /* Glossary Modal */
-    #glossary-modal {
-      position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.48); backdrop-filter: blur(4px);
-      display: flex; align-items: center; justify-content: center; padding: 16px;
-    }
+    #glossary-modal { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.48); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 16px; }
     .glossary-card { max-width: 720px; width: 100%; border-radius: 22px; padding: 22px; max-height: 84vh; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
     .glossary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
     .glossary-item { padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border); background: color-mix(in srgb, var(--background) 56%, transparent); font-size: 12.5px; line-height: 1.55; }
@@ -251,12 +209,10 @@
       <span class="hdr-sep"></span>
       <span id="shot-indicator" class="mono hdr-shot">01 / 16 · 序幕</span>
     </div>
-
     <div class="glass-pill mode-switch">
       <button id="mode-cinema" class="mode-btn btn-active">放映演示</button>
       <button id="mode-explore" class="mode-btn">自由探索</button>
     </div>
-
     <div class="hdr-actions">
       <button id="btn-glossary" class="glass-pill icon-btn" title="小白术语词典 (G)">词典</button>
       <button id="btn-voice" class="glass-pill icon-btn" title="中文配音旁白 (V)">
@@ -323,7 +279,6 @@
     </div>
   </section>
 
-  <!-- Cinema bottom subtitles & storyboard scrubber -->
   <div id="cinema-bottom">
     <div id="subtitle-wrap">
       <div id="sub-zh" class="serif sub-shadow"></div>
@@ -348,7 +303,6 @@
     </div>
   </div>
 
-  <!-- Explore mode controls -->
   <div id="explore-dock" class="hidden">
     <div class="glass-pill" style="display:flex;gap:2px;padding:3px;border-radius:999px">
       <button data-act="0" class="act-btn chip">I · 学习率</button>
@@ -363,14 +317,14 @@
       <button id="lr-restart" class="chip">重新投放</button>
     </div>
     <div id="dock-1" class="hidden glass-panel chip-bar">
-      <span style="font-size:12px;color:var(--muted-foreground);white-space:nowrap">多项式阶数 <b id="deg-val" class="mono" style="color:var(--foreground)">3</b></span>
+      <span style="font-size:12px;color:var(--muted-foreground);white-space:nowrap">阶数 <b id="deg-val" class="mono" style="color:var(--foreground)">3</b></span>
       <input id="poly-deg" type="range" min="1" max="10" step="1" value="3" style="width:110px" />
       <span class="hdr-sep"></span>
       <button id="btn-l2" class="chip">L2 正则化</button>
       <button id="btn-resample" class="chip">重新采样</button>
     </div>
     <div id="dock-2" class="hidden glass-panel chip-bar">
-      <button id="llm-tab-tok" class="chip">词元空间</button>
+      <button id="llm-tab-tok" class="chip">词元星云</button>
       <button id="llm-tab-attn" class="chip btn-active">自注意力</button>
       <button id="llm-tab-temp" class="chip">温度采样</button>
       <span class="hdr-sep"></span>
@@ -380,8 +334,8 @@
       </span>
     </div>
     <div id="dock-3" class="hidden glass-panel chip-bar">
-      <button id="cv-tab-conv" class="chip btn-active">卷积扫图</button>
-      <button id="cv-tab-pyr" class="chip">特征金字塔</button>
+      <button id="cv-tab-conv" class="chip btn-active">3D 卷积扫图</button>
+      <button id="cv-tab-pyr" class="chip">特征玻璃金字塔</button>
       <span class="hdr-sep"></span>
       <select id="kernel-select" class="explore-select">
         <option value="sobelX">竖边缘 (Sobel X)</option>
@@ -393,7 +347,6 @@
     </div>
   </div>
 
-  <!-- Glossary Modal -->
   <div id="glossary-modal" class="hidden">
     <div class="glass-panel glossary-card">
       <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:10px">
@@ -405,13 +358,13 @@
       </div>
       <div class="glossary-grid">
         <div class="glossary-item"><b>学习率（Learning Rate）</b><br/><span style="color:var(--muted-foreground)">每次更新参数时「迈多大的步子」。太小走不动，太大容易踩空反弹。</span></div>
-        <div class="glossary-item"><b>余弦退火（Cosine Decay）</b><br/><span style="color:var(--muted-foreground)">训练初期大步探索方向，后期像余弦曲线一样慢慢把步子缩小，稳稳停在谷底。</span></div>
-        <div class="glossary-item"><b>过拟合（Overfitting）</b><br/><span style="color:var(--muted-foreground)">把练习题答案死记硬背（训练误差≈0），一遇到新题（测试集）反而考得很差。</span></div>
-        <div class="glossary-item"><b>L2 正则化（Weight Decay）</b><br/><span style="color:var(--muted-foreground)">给模型「轻度刹车」，限制曲线别太剧烈扭曲，让它抓主规律而不是背噪声。</span></div>
-        <div class="glossary-item"><b>自注意力（Self-Attention）</b><br/><span style="color:var(--muted-foreground)">让句子里的每个词都能回头「看一眼」最相关的词——例如让「它」自动关联到「垫子」。</span></div>
+        <div class="glossary-item"><b>余弦退火（Cosine Decay）</b><br/><span style="color:var(--muted-foreground)">训练初期大步探索方向，后期像余弦曲线一样慢慢缩小步幅，稳稳停在谷底。</span></div>
+        <div class="glossary-item"><b>过拟合（Overfitting）</b><br/><span style="color:var(--muted-foreground)">把练习题死记硬背（训练误差≈0），一遇到新考题（测试集）反而考砸。</span></div>
+        <div class="glossary-item"><b>L2 正则化（Weight Decay）</b><br/><span style="color:var(--muted-foreground)">给模型「轻踩刹车」，限制曲线别太剧烈抖动，抓主规律而不是背噪声。</span></div>
+        <div class="glossary-item"><b>自注意力（Self-Attention）</b><br/><span style="color:var(--muted-foreground)">让每个词都能回头「看一眼」最相关的词——让「它」自动锁定到「垫子」。</span></div>
         <div class="glossary-item"><b>温度（Temperature）</b><br/><span style="color:var(--muted-foreground)">控制大模型说话的「冒险程度」：低温稳重严谨，高温天马行空更有创意。</span></div>
-        <div class="glossary-item"><b>卷积核（Convolution Kernel）</b><br/><span style="color:var(--muted-foreground)">一个在图片上滑动的小格子放大镜，逐格乘加算出竖边、横边或纹理信号。</span></div>
-        <div class="glossary-item"><b>特征金字塔</b><br/><span style="color:var(--muted-foreground)">视觉网络层层抽象：从底层像素，逐步拼出边缘、局部形状，最后认出完整的物体。</span></div>
+        <div class="glossary-item"><b>卷积核（Convolution Kernel）</b><br/><span style="color:var(--muted-foreground)">在数字图片上滑动的 3×3 特征放大镜，逐格乘加点亮竖边、横边或轮廓。</span></div>
+        <div class="glossary-item"><b>特征金字塔</b><br/><span style="color:var(--muted-foreground)">视觉网络层层抽象：像素 → 边缘线条 → 局部器官 → 完整语义物体。</span></div>
       </div>
       <div style="text-align:right;font-size:12px;color:var(--muted-foreground)">按 <span class="mono">G</span> 或点击空白处关闭</div>
     </div>
@@ -432,27 +385,62 @@
   }
   function fmtTime(sec) { const s = Math.max(0, Math.floor(sec)); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }
 
-  // Dual Theme Palette
+  // RGB helper for soft glows & additive blending
+  function rgba(rgb, a) { return `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${clamp(a, 0, 1)})`; }
+
   let isLight = false, P = {};
   function refreshTheme() {
     isLight = document.documentElement.classList.contains('light');
     P = isLight ? {
-      bg0: '#f5f2eb', bg1: '#ebe5d8', ink: '#171614', muted: 'rgba(23,22,20,0.52)',
-      grid: 'rgba(23,22,20,0.09)', gridStrong: 'rgba(23,22,20,0.22)',
-      primary: '#146c94', warm: '#b86c0c', rose: '#c4304a', mint: '#0e805a', violet: '#6d3fb5',
-      cardBg: 'rgba(252,250,245,0.88)',
+      bg0: '#f5f1e8', bg1: '#eae3d3', ink: '#171512', muted: 'rgba(23,21,18,0.50)',
+      grid: 'rgba(23,21,18,0.08)', gridStrong: 'rgba(23,21,18,0.22)',
+      cPrimary: [20, 108, 148], cWarm: [185, 106, 11], cRose: [196, 48, 74], cMint: [14, 130, 92], cViolet: [108, 62, 181],
+      primary: '#146c94', warm: '#b96a0b', rose: '#c4304a', mint: '#0e825c', violet: '#6c3eb5',
+      cardBg: 'rgba(252,250,244,0.78)',
     } : {
-      bg0: '#060911', bg1: '#0e1424', ink: '#eef2fa', muted: 'rgba(218,228,248,0.50)',
-      grid: 'rgba(170,195,255,0.075)', gridStrong: 'rgba(190,212,255,0.22)',
-      primary: '#5cd4ff', warm: '#f5b961', rose: '#fb7185', mint: '#34d399', violet: '#b694ff',
-      cardBg: 'rgba(14,20,36,0.84)',
+      bg0: '#04060d', bg1: '#0b1122', ink: '#f0f4fc', muted: 'rgba(218,228,248,0.50)',
+      grid: 'rgba(170,198,255,0.07)', gridStrong: 'rgba(195,218,255,0.22)',
+      cPrimary: [92, 216, 255], cWarm: [248, 190, 98], cRose: [251, 113, 133], cMint: [52, 224, 161], cViolet: [182, 148, 255],
+      primary: '#5cd8ff', warm: '#f8be62', rose: '#fb7185', mint: '#34e0a1', violet: '#b694ff',
+      cardBg: 'rgba(10,16,32,0.68)',
     };
   }
   refreshTheme();
 
-  // Ambient Web Audio Engine
+  // Shared 3D perspective projection helper
+  function proj3D(x, y, z, yaw, pitch, cx, cy, scale, cam = 9.5) {
+    const cyw = Math.cos(yaw), syw = Math.sin(yaw);
+    const cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const rx = x * cyw - z * syw, rz0 = x * syw + z * cyw;
+    const ry = y * cp - rz0 * sp, rz = y * sp + rz0 * cp;
+    const persp = cam / Math.max(1.5, cam + rz);
+    return { sx: cx + rx * scale * persp, sy: cy - ry * scale * persp, p: persp, z: rz };
+  }
+
+  function glowDot(ctx, x, y, r, rgb, coreColor = '#fff') {
+    if (!isLight) {
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      const g = ctx.createRadialGradient(x, y, 0.5, x, y, r * 3.8);
+      g.addColorStop(0, rgba(rgb, 0.85)); g.addColorStop(0.35, rgba(rgb, 0.28)); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 3.8, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    } else {
+      ctx.fillStyle = rgba(rgb, 0.16); ctx.beginPath(); ctx.arc(x, y, r * 2.1, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = isLight ? rgba(rgb, 0.96) : coreColor;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  }
+
+  function spotlight(ctx, x, y, rad, rgb, aDark = 0.16, aLight = 0.09) {
+    const g = ctx.createRadialGradient(x, y, 10, x, y, rad);
+    g.addColorStop(0, rgba(rgb, isLight ? aLight : aDark));
+    g.addColorStop(0.6, rgba(rgb, isLight ? aLight * 0.25 : aDark * 0.25));
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+  }
+
+  // Ambient Web Audio + Web Speech Voiceover
   const AudioEngine = {
-    ctx: null, master: null, enabled: false, padOscs: [], lastPing: 0,
+    ctx: null, master: null, enabled: false, lastPing: 0,
     penta: [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25],
     enable() {
       if (!this.ctx) {
@@ -463,7 +451,7 @@
         [130.81, 196.00, 261.63].forEach((f, i) => {
           const o = this.ctx.createOscillator(), g = this.ctx.createGain();
           o.type = i === 0 ? 'sine' : 'triangle'; o.frequency.value = f; g.gain.value = i === 0 ? 0.10 : 0.028;
-          o.connect(g); g.connect(this.master); o.start(); this.padOscs.push({ o, base: f });
+          o.connect(g); g.connect(this.master); o.start();
         });
       }
       this.enabled = true; if (this.ctx.state === 'suspended') this.ctx.resume();
@@ -494,8 +482,6 @@
     const el = document.getElementById('toast-banner'); el.firstElementChild.textContent = msg; el.style.opacity = '1';
     clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.style.opacity = '0'; }, ms);
   }
-
-  // Native Web Speech Chinese Voiceover Engine
   const Voice = {
     ok: typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined',
     enabled: false, speaking: false, rate: 1.05, voices: [], uri: '', last: '', grace: 0,
@@ -504,16 +490,8 @@
       const load = () => {
         const all = speechSynthesis.getVoices() || [];
         const zh = all.filter(v => /zh|cmn|chinese|mandarin/i.test(v.lang + ' ' + v.name));
-        const score = v => {
-          const n = v.name.toLowerCase(); let s = 0;
-          if (/zh-cn|zh_cn|zh-hans|cmn-hans/i.test(v.lang)) s += 20;
-          if (/xiaoxiao|yunxi|yunjian|xiaoyi|yunyang/i.test(n)) s += 50;
-          if (/natural|online|neural/i.test(n)) s += 35;
-          if (/tingting|meijia|sinji|huihui|google/i.test(n)) s += 18;
-          return s;
-        };
-        zh.sort((a, b) => score(b) - score(a));
-        this.voices = zh.length ? zh : all;
+        const score = v => { const n = v.name.toLowerCase(); return (/zh-cn|zh_cn|zh-hans|cmn-hans/i.test(v.lang) ? 20 : 0) + (/xiaoxiao|yunxi|yunjian|xiaoyi|yunyang/i.test(n) ? 50 : 0) + (/natural|online|neural/i.test(n) ? 35 : 0) + (/tingting|meijia|sinji|huihui|google/i.test(n) ? 18 : 0); };
+        zh.sort((a, b) => score(b) - score(a)); this.voices = zh.length ? zh : all;
         const sel = document.getElementById('voice-select'); sel.innerHTML = '';
         if (!this.voices.length) { sel.innerHTML = '<option value="">未检测到语音包</option>'; document.getElementById('voice-status').textContent = '无语音包'; return; }
         this.voices.forEach(v => { const o = document.createElement('option'); o.value = v.voiceURI; o.textContent = `${v.name} (${v.lang})`; sel.appendChild(o); });
@@ -534,8 +512,7 @@
     stop() { this.last = ''; if (this.ok) try { speechSynthesis.cancel(); } catch (_) {} this.setUI(false); },
     speak(txt, force = false) {
       if (!this.ok || !this.enabled || !txt) return;
-      const clean = txt.replace(/（|）/g, '，').trim();
-      if (!force && clean === this.last) return; this.last = clean;
+      const clean = txt.replace(/（|）/g, '，').trim(); if (!force && clean === this.last) return; this.last = clean;
       try { speechSynthesis.cancel(); } catch (_) {}
       const u = new SpeechSynthesisUtterance(clean), v = this.voices.find(x => x.voiceURI === this.uri);
       if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'zh-CN';
@@ -545,177 +522,209 @@
   };
 
   // =========================================================================
-  // ACT I — LEARNING RATE (3-Lane Race + Warmup Cosine Decay Schedule)
+  // ACT I — 3D PARABOLIC ENERGY CANYONS, BOUNCE ARCS & COSINE RIBBON
   // =========================================================================
   const actLR = {
-    sub: 'race', // 'race' | 'sched'
-    t: 0, accum: 0,
-    lanes: [],
-    schedBalls: [], schedStep: 0, schedHistory: [],
+    sub: 'race', t: 0, accum: 0, lanes: [], sparks: [], schedStep: 0, schedX: -1.7, schedTrail: [],
     init() { this.reset(); },
     reset() {
-      this.t = 0; this.accum = 0;
-      const f = x => 0.92 * x * x;
-      const df = x => 1.84 * x;
+      this.t = 0; this.accum = 0; this.sparks = [];
+      const f = x => 0.90 * x * x, df = x => 1.80 * x;
       this.lanes = [
-        { label: '太小 · η = 0.03', sub: '龟速挪动，几乎到不了谷底', lr: 0.03, colorKey: 'primary', x: -1.75, trail: [-1.75], f, df },
-        { label: '刚好 · η = 0.22', sub: '丝滑收敛，迅速抵达最低点', lr: 0.22, colorKey: 'mint',    x: -1.75, trail: [-1.75], f, df },
-        { label: '太大 · η = 1.03', sub: '越步反弹，在谷壁剧烈发散', lr: 1.03, colorKey: 'rose',    x: -1.75, trail: [-1.75], f, df },
+        { name: '太小 · η = 0.03', sub: '步幅过短 · 慢如蜗牛', lr: 0.03, colKey: 'cPrimary', zOff: -1.55, x: -1.72, visX: -1.72, prevX: -1.72, hopT: 1, trail: [-1.72], f, df },
+        { name: '刚好 · η = 0.22', sub: '步幅恰当 · 丝滑收敛', lr: 0.22, colKey: 'cMint',    zOff:  0.00, x: -1.72, visX: -1.72, prevX: -1.72, hopT: 1, trail: [-1.72], f, df },
+        { name: '太大 · η = 1.03', sub: '步幅过猛 · 撞壁发散', lr: 1.03, colKey: 'cRose',    zOff:  1.55, x: -1.72, visX: -1.72, prevX: -1.72, hopT: 1, trail: [-1.72], f, df },
       ];
-      this.schedStep = 0; this.schedBalls = [{ x: -1.72, trail: [-1.72] }]; this.schedHistory = [];
+      this.schedStep = 0; this.schedX = -1.68; this.schedTrail = [{ x: -1.68, ep: 0 }];
     },
     schedLR(ep) {
-      // Warmup 0..15 then Cosine Decay 15..100
-      const maxLR = 0.62, minLR = 0.025;
-      if (ep < 15) return maxLR * (ep / 15);
-      const p = clamp((ep - 15) / 85, 0, 1);
-      return minLR + 0.5 * (maxLR - minLR) * (1 + Math.cos(Math.PI * p));
+      if (ep < 16) return 0.60 * (ep / 16);
+      return 0.025 + 0.5 * 0.575 * (1 + Math.cos(Math.PI * clamp((ep - 16) / 84, 0, 1)));
     },
     step(dt) {
       this.t += dt;
-      this.accum += dt * (this.sub === 'race' ? 2.4 : 8.0);
-      while (this.accum >= 1) {
-        this.accum -= 1;
-        if (this.sub === 'race') {
+      if (this.sub === 'race') {
+        this.accum += dt * 1.95;
+        while (this.accum >= 1) {
+          this.accum -= 1;
           for (const L of this.lanes) {
             if (L.trail.length > 26) continue;
-            const nx = clamp(L.x - L.lr * L.df(L.x), -2.05, 2.05);
-            L.x = nx; L.trail.push(nx);
+            L.prevX = L.x;
+            const nx = clamp(L.x - L.lr * L.df(L.x), -2.02, 2.02);
+            L.x = nx; L.hopT = 0; L.trail.push(nx);
+            if (L.lr > 0.8 && L.trail.length > 1) {
+              for (let s = 0; s < 7; s++) this.sparks.push({ x: nx, y: L.f(nx), z: L.zOff, vx: (Math.random() - 0.5) * 1.8, vy: Math.random() * 1.6, vz: (Math.random() - 0.5) * 0.9, life: 1, colKey: L.colKey });
+            }
           }
-        } else {
-          if (this.schedStep < 100) {
-            this.schedStep++;
-            const lr = this.schedLR(this.schedStep);
-            this.schedHistory.push(lr);
-            const b = this.schedBalls[0];
-            // Add tiny harmonic ripple so early high-LR dances naturally!
-            const g = 1.9 * b.x + (this.schedStep < 32 ? Math.sin(this.schedStep * 0.9) * 0.14 : 0);
-            b.x = clamp(b.x - lr * g, -1.9, 1.9);
-            b.trail.push(b.x);
-            if (b.trail.length > 55) b.trail.shift();
-          }
+        }
+        for (const L of this.lanes) {
+          L.hopT = Math.min(1, L.hopT + dt * 2.1);
+          L.visX = lerp(L.prevX, L.x, easeCubic(L.hopT));
+        }
+        for (let i = this.sparks.length - 1; i >= 0; i--) {
+          const s = this.sparks[i]; s.x += s.vx * dt; s.y += s.vy * dt; s.z += s.vz * dt; s.vy -= 3.2 * dt; s.life -= dt * 1.7;
+          if (s.life <= 0) this.sparks.splice(i, 1);
+        }
+      } else {
+        this.accum += dt * 9.5;
+        while (this.accum >= 1 && this.schedStep < 100) {
+          this.accum -= 1; this.schedStep++;
+          const lr = this.schedLR(this.schedStep);
+          const g = 1.9 * this.schedX + (this.schedStep < 30 ? Math.sin(this.schedStep * 0.95) * 0.14 : 0);
+          this.schedX = clamp(this.schedX - lr * g, -1.9, 1.9);
+          this.schedTrail.push({ x: this.schedX, ep: this.schedStep });
+          if (this.schedTrail.length > 60) this.schedTrail.shift();
         }
       }
     },
     render(ctx, w, h) {
       const wide = w >= 768;
-      const offX = wide ? defShift * w * 0.16 : 0;
-      const offY = wide ? 0 : defShift * h * 0.12;
-      const scale = lerp(1, wide ? 0.78 : 0.74, defShift);
+      const cx = w * 0.5 + (wide ? defShift * w * 0.17 : 0);
+      const cy = h * 0.55 + (wide ? -defShift * h * 0.02 : defShift * h * 0.15);
+      const sc = Math.min(w, h) * 0.155 * lerp(1, wide ? 0.78 : 0.70, defShift);
 
       if (this.sub === 'race') {
-        const cx = w * 0.5 + offX, totalW = Math.min(w - 56, 980) * scale;
-        const gap = 22 * scale, cardW = (totalW - gap * 2) / 3, cardH = Math.min(h * 0.52, 340) * scale;
-        const x0 = cx - totalW * 0.5, y0 = h * 0.49 - cardH * 0.5 + offY;
-        const stack = w < 660 && defShift < 0.3;
+        const yaw = -0.34 + Math.sin(this.t * 0.25) * 0.16;
+        const pitch = 0.26 + Math.cos(this.t * 0.2) * 0.04;
+        const pr = (x, y, z) => proj3D(x * 1.15, y * 0.65 - 0.95, z * 1.15, yaw, pitch, cx, cy, sc, 10.5);
 
-        this.lanes.forEach((L, idx) => {
-          const lx = stack ? (w - Math.min(w - 36, 360)) * 0.5 : x0 + idx * (cardW + gap);
-          const ly = stack ? 84 + idx * 145 : y0;
-          const lw = stack ? Math.min(w - 36, 360) : cardW;
-          const lh = stack ? 132 : cardH;
-          const col = P[L.colorKey];
+        spotlight(ctx, cx, cy - 30, Math.min(w, h) * 0.55, P.cMint, 0.12, 0.06);
 
-          ctx.save();
-          ctx.beginPath(); ctx.roundRect(lx, ly, lw, lh, 18); ctx.fillStyle = P.cardBg; ctx.fill();
-          ctx.strokeStyle = P.gridStrong; ctx.lineWidth = 1; ctx.stroke(); ctx.clip();
+        // Floor perspective grid
+        ctx.strokeStyle = P.grid; ctx.lineWidth = 1;
+        for (let gx = -2.2; gx <= 2.21; gx += 0.55) { const a = pr(gx, 0, -2.1), b = pr(gx, 0, 2.1); ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke(); }
+        for (let gz = -2.1; gz <= 2.11; gz += 0.525) { const a = pr(-2.2, 0, gz), b = pr(2.2, 0, gz); ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke(); }
 
-          // Curve coordinate mapper
-          const mx = x => lx + ((x + 2.1) / 4.2) * lw;
-          const my = y => ly + lh - 26 - clamp(y / 3.8, 0, 1) * (lh - 74);
+        // Render 3 sculptural extruded parabolic energy ribbons (back -> front)
+        for (const L of this.lanes) {
+          const rgb = P[L.colKey];
+          // 9 parallel translucent ribbon strands
+          for (let r = -4; r <= 4; r++) {
+            const dz = r * 0.105, edge = 1 - Math.abs(r) / 4.8;
+            ctx.beginPath();
+            for (let i = 0; i <= 58; i++) {
+              const x = -2.05 + (i / 58) * 4.1;
+              const p = pr(x, L.f(x), L.zOff + dz);
+              if (i === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+            }
+            ctx.strokeStyle = rgba(rgb, (r === 0 ? 0.90 : 0.24 * edge));
+            ctx.lineWidth = r === 0 ? 2.4 : 0.9;
+            ctx.stroke();
+          }
 
-          // Minimum vertical guide
-          ctx.setLineDash([3, 4]); ctx.strokeStyle = P.grid; ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.moveTo(mx(0), ly + 44); ctx.lineTo(mx(0), ly + lh - 20); ctx.stroke(); ctx.setLineDash([]);
+          // Emerald minimum beacon ring at x = 0
+          const pm = pr(0, 0, L.zOff);
+          ctx.strokeStyle = rgba(P.cMint, 0.55 + Math.sin(this.t * 3.5) * 0.25); ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.arc(pm.sx, pm.sy, 7 * pm.p, 0, Math.PI * 2); ctx.stroke();
 
-          // Loss parabola
-          ctx.strokeStyle = P.gridStrong; ctx.lineWidth = 2;
-          ctx.beginPath();
-          for (let i = 0; i <= 60; i++) { const x = -2.05 + (i / 60) * 4.1; const px = mx(x), py = my(L.f(x)); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); }
-          ctx.stroke();
-
-          // Target bottom beacon
-          ctx.fillStyle = P.mint; ctx.beginPath(); ctx.arc(mx(0), my(0), 4, 0, Math.PI * 2); ctx.fill();
-
-          // Bounce trail
-          ctx.strokeStyle = col; ctx.lineWidth = 1.9;
-          ctx.beginPath();
-          L.trail.forEach((tx, k) => { const px = mx(tx), py = my(L.f(tx)); if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); });
-          ctx.stroke();
-
-          // Steps dots
-          L.trail.forEach((tx, k) => {
-            const alpha = 0.25 + (k / Math.max(1, L.trail.length - 1)) * 0.75;
-            ctx.fillStyle = col; ctx.globalAlpha = alpha;
-            ctx.beginPath(); ctx.arc(mx(tx), my(L.f(tx)), k === L.trail.length - 1 ? 6 : 2.6, 0, Math.PI * 2); ctx.fill();
-          });
-          ctx.globalAlpha = 1;
-
-          // Labels
-          ctx.fillStyle = col; ctx.font = '600 13px -apple-system, "PingFang SC", sans-serif'; ctx.textAlign = 'left';
-          ctx.fillText(L.label, lx + 16, ly + 24);
-          if (!stack) { ctx.fillStyle = P.muted; ctx.font = '12px -apple-system, "PingFang SC", sans-serif'; ctx.fillText(L.sub, lx + 16, ly + 42); }
-          ctx.fillStyle = P.muted; ctx.font = '12px ui-monospace, Menlo, monospace'; ctx.textAlign = 'right';
-          ctx.fillText(`Loss ${L.f(L.x).toFixed(2)}`, lx + lw - 16, ly + lh - 10);
+          // Luminous ballistic hop arcs between consecutive steps!
+          ctx.save(); if (!isLight) ctx.globalCompositeOperation = 'lighter';
+          for (let k = 1; k < L.trail.length; k++) {
+            const a = L.trail[k - 1], b = L.trail[k];
+            const pa = pr(a, L.f(a), L.zOff), pb = pr(b, L.f(b), L.zOff);
+            const hopH = Math.min(1.15, Math.abs(b - a) * 0.42);
+            const pmArc = pr((a + b) * 0.5, Math.max(L.f(a), L.f(b)) + hopH, L.zOff);
+            const age = k / L.trail.length;
+            ctx.strokeStyle = rgba(rgb, 0.25 + age * 0.65); ctx.lineWidth = 1.2 + age * 1.4;
+            ctx.beginPath(); ctx.moveTo(pa.sx, pa.sy); ctx.quadraticCurveTo(pmArc.sx, pmArc.sy, pb.sx, pb.sy); ctx.stroke();
+          }
           ctx.restore();
-        });
+
+          // Moving glowing comet bead
+          const hopLift = Math.sin(L.hopT * Math.PI) * Math.min(0.6, Math.abs(L.x - L.prevX) * 0.35);
+          const curP = pr(L.visX, L.f(L.visX) + hopLift, L.zOff);
+          glowDot(ctx, curP.sx, curP.sy, 5.2 * curP.p, rgb);
+
+          // Crisp floating label above outer crest
+          const lblP = pr(1.62, L.f(1.62) + 0.46, L.zOff);
+          ctx.font = '600 12.5px -apple-system, "PingFang SC", sans-serif'; ctx.textAlign = 'left';
+          ctx.fillStyle = rgba(rgb, 0.96); ctx.fillText(L.name, lblP.sx + 8, lblP.sy);
+          ctx.font = '12px ui-monospace, Menlo, monospace'; ctx.fillStyle = P.muted;
+          ctx.fillText(`Loss ${L.f(L.x).toFixed(2)}`, lblP.sx + 8, lblP.sy + 16);
+        }
+
+        // Bounce explosion sparks for diverging lane!
+        ctx.save(); if (!isLight) ctx.globalCompositeOperation = 'lighter';
+        for (const s of this.sparks) {
+          const ps = pr(s.x, s.y, s.z);
+          ctx.fillStyle = rgba(P[s.colKey], s.life);
+          ctx.beginPath(); ctx.arc(ps.sx, ps.sy, 2.4 * s.life, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
       } else {
-        // Warmup + Cosine Annealing split view
-        const pad = 28, panelW = Math.min(w - pad * 2, 920), panelH = Math.min(h * 0.56, 370);
-        const x0 = (w - panelW) * 0.5, y0 = h * 0.49 - panelH * 0.5;
-        const leftW = wide ? panelW * 0.52 : panelW, rightW = wide ? panelW * 0.44 : panelW;
-        const lx = x0, ly = y0, lh = wide ? panelH : panelH * 0.5;
-        const rx = wide ? x0 + leftW + panelW * 0.04 : x0, ry = wide ? y0 : y0 + lh + 16, rh = lh;
+        // Warmup + Cosine Decay 3D floating ribbon + synchronized valley funnel
+        const yaw = -0.22 + Math.sin(this.t * 0.25) * 0.12;
+        const prL = (x, y, z) => proj3D(x, y, z, yaw, 0.22, w * 0.34, h * 0.56, Math.min(w, h) * 0.145, 10.2);
+        const prR = (x, y, z) => proj3D(x, y, z, yaw + 0.5, 0.32, w * 0.72, h * 0.56, Math.min(w, h) * 0.145, 10.2);
 
-        // Left: LR Schedule curve
-        ctx.save(); ctx.beginPath(); ctx.roundRect(lx, ly, leftW, lh, 18); ctx.fillStyle = P.cardBg; ctx.fill();
-        ctx.strokeStyle = P.gridStrong; ctx.stroke(); ctx.clip();
-        ctx.fillStyle = P.ink; ctx.font = '600 13px -apple-system, "PingFang SC", sans-serif'; ctx.textAlign = 'left';
-        ctx.fillText('学习率调度：Warmup 预热 → 余弦退火', lx + 18, ly + 26);
-        const sx = ep => lx + 24 + (ep / 100) * (leftW - 48);
-        const sy = lr => ly + lh - 32 - (lr / 0.72) * (lh - 78);
-        // Full ghost curve
-        ctx.strokeStyle = P.gridStrong; ctx.lineWidth = 1.6; ctx.setLineDash([4, 4]); ctx.beginPath();
-        for (let ep = 0; ep <= 100; ep += 2) { const px = sx(ep), py = sy(this.schedLR(ep)); if (ep === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); }
-        ctx.stroke(); ctx.setLineDash([]);
-        // Active glow path
-        ctx.strokeStyle = P.warm; ctx.lineWidth = 2.8; ctx.beginPath();
-        for (let ep = 0; ep <= this.schedStep; ep++) { const px = sx(ep), py = sy(this.schedLR(ep)); if (ep === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); }
-        ctx.stroke();
+        spotlight(ctx, w * 0.34, h * 0.50, Math.min(w, h) * 0.36, P.cWarm, 0.15, 0.08);
+        spotlight(ctx, w * 0.72, h * 0.52, Math.min(w, h) * 0.32, P.cPrimary, 0.14, 0.07);
+
+        // Left: 3D Extruded LR Schedule Ribbon (Warmup -> Cosine Decay)
+        for (let r = -5; r <= 5; r++) {
+          const dz = r * 0.13, edge = 1 - Math.abs(r) / 6;
+          ctx.beginPath();
+          for (let ep = 0; ep <= 100; ep += 2) {
+            const p = prL(-2.1 + (ep / 100) * 4.2, this.schedLR(ep) * 3.8 - 0.8, dz);
+            if (ep === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+          }
+          ctx.strokeStyle = rgba(P.cWarm, r === 0 ? 0.94 : 0.22 * edge); ctx.lineWidth = r === 0 ? 2.8 : 0.9; ctx.stroke();
+        }
+        // Vertical glowing curtain under progressed schedule
+        ctx.save(); if (!isLight) ctx.globalCompositeOperation = 'lighter';
+        for (let ep = 0; ep <= this.schedStep; ep += 2) {
+          const p0 = prL(-2.1 + (ep / 100) * 4.2, -0.8, 0);
+          const p1 = prL(-2.1 + (ep / 100) * 4.2, this.schedLR(ep) * 3.8 - 0.8, 0);
+          ctx.strokeStyle = rgba(ep < 16 ? P.cPrimary : P.cWarm, 0.24); ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(p0.sx, p0.sy); ctx.lineTo(p1.sx, p1.sy); ctx.stroke();
+        }
+        ctx.restore();
+
         const curLR = this.schedLR(this.schedStep);
-        ctx.fillStyle = P.warm; ctx.beginPath(); ctx.arc(sx(this.schedStep), sy(curLR), 6, 0, Math.PI * 2); ctx.fill();
+        const sHead = prL(-2.1 + (this.schedStep / 100) * 4.2, curLR * 3.8 - 0.8, 0);
+        glowDot(ctx, sHead.sx, sHead.sy, 6, P.cWarm);
+        ctx.fillStyle = P.ink; ctx.font = '600 13px -apple-system, "PingFang SC", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('Warmup 预热 → 余弦退火调度', w * 0.34, h * 0.26);
         ctx.fillStyle = P.muted; ctx.font = '12px ui-monospace, Menlo, monospace';
-        ctx.fillText(`Step ${this.schedStep}/100  ·  η = ${curLR.toFixed(3)}`, lx + 18, ly + lh - 12);
-        // Warmup region shading
-        ctx.fillStyle = isLight ? 'rgba(184,108,12,0.08)' : 'rgba(245,185,97,0.08)';
-        ctx.fillRect(sx(0), ly + 42, sx(15) - sx(0), lh - 72);
-        ctx.fillStyle = P.warm; ctx.fillText('Warmup', sx(1), ly + 56);
+        ctx.fillText(`Step ${this.schedStep}/100 · η = ${curLR.toFixed(3)}`, sHead.sx, sHead.sy - 16);
+
+        // Right: 3D Spinning Energy Funnel / Paraboloid Bowl
+        const rings = 9, segs = 28;
+        ctx.lineWidth = 0.85;
+        for (let i = 1; i <= rings; i++) {
+          const rad = (i / rings) * 1.9, y = 0.55 * rad * rad - 0.9;
+          ctx.beginPath();
+          for (let j = 0; j <= segs; j++) { const a = (j / segs) * Math.PI * 2; const p = prR(Math.cos(a) * rad, y, Math.sin(a) * rad); if (j === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy); }
+          ctx.strokeStyle = rgba(i < 3 ? P.cMint : P.cPrimary, 0.26); ctx.stroke();
+        }
+        // Flowing spiral trail inside funnel
+        ctx.save(); if (!isLight) ctx.globalCompositeOperation = 'lighter';
+        ctx.beginPath();
+        this.schedTrail.forEach((pt, idx) => {
+          const a = pt.ep * 0.28, rad = Math.abs(pt.x);
+          const p = prR(Math.cos(a) * rad, 0.55 * rad * rad - 0.88, Math.sin(a) * rad);
+          if (idx === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+        });
+        ctx.strokeStyle = rgba(P.cPrimary, 0.85); ctx.lineWidth = 2.2; ctx.stroke();
         ctx.restore();
 
-        // Right: Synchronized descent valley
-        ctx.save(); ctx.beginPath(); ctx.roundRect(rx, ry, rightW, rh, 18); ctx.fillStyle = P.cardBg; ctx.fill();
-        ctx.strokeStyle = P.gridStrong; ctx.stroke(); ctx.clip();
-        ctx.fillStyle = P.ink; ctx.font = '600 13px -apple-system, "PingFang SC", sans-serif';
-        ctx.fillText('实时下降轨迹', rx + 18, ry + 26);
-        const vx = x => rx + ((x + 2.1) / 4.2) * rightW, vy = y => ry + rh - 30 - clamp(y / 3.6, 0, 1) * (rh - 74);
-        ctx.strokeStyle = P.gridStrong; ctx.lineWidth = 2; ctx.beginPath();
-        for (let i = 0; i <= 50; i++) { const x = -2 + (i / 50) * 4; if (i === 0) ctx.moveTo(vx(x), vy(0.95 * x * x)); else ctx.lineTo(vx(x), vy(0.95 * x * x)); }
-        ctx.stroke();
-        ctx.fillStyle = P.mint; ctx.beginPath(); ctx.arc(vx(0), vy(0), 4, 0, Math.PI * 2); ctx.fill();
-        const b = this.schedBalls[0];
-        ctx.strokeStyle = P.primary; ctx.lineWidth = 2; ctx.beginPath();
-        b.trail.forEach((tx, k) => { if (k === 0) ctx.moveTo(vx(tx), vy(0.95 * tx * tx)); else ctx.lineTo(vx(tx), vy(0.95 * tx * tx)); });
-        ctx.stroke();
-        ctx.fillStyle = P.primary; ctx.beginPath(); ctx.arc(vx(b.x), vy(0.95 * b.x * b.x), 6, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = P.muted; ctx.font = '12px ui-monospace, Menlo, monospace';
-        ctx.fillText(`Loss ${(0.95 * b.x * b.x).toFixed(4)}`, rx + 18, ry + rh - 12);
+        const bA = this.schedStep * 0.28, bR = Math.abs(this.schedX);
+        const bHead = prR(Math.cos(bA) * bR, 0.55 * bR * bR - 0.88, Math.sin(bA) * bR);
+        // Tether light-beam connecting Schedule Head to Descending Comet!
+        ctx.save(); ctx.setLineDash([4, 5]); ctx.strokeStyle = rgba(P.cWarm, 0.42); ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.moveTo(sHead.sx, sHead.sy); ctx.quadraticCurveTo((sHead.sx + bHead.sx) * 0.5, Math.min(sHead.sy, bHead.sy) - 55, bHead.sx, bHead.sy); ctx.stroke();
         ctx.restore();
+        glowDot(ctx, bHead.sx, bHead.sy, 6, P.cMint);
+        ctx.fillStyle = P.ink; ctx.font = '600 13px -apple-system, "PingFang SC", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('同步螺旋收敛', w * 0.72, h * 0.26);
+        ctx.fillStyle = P.muted; ctx.font = '12px ui-monospace, Menlo, monospace';
+        ctx.fillText(`Loss ${(0.9 * this.schedX * this.schedX).toFixed(4)}`, bHead.sx, bHead.sy - 16);
       }
     }
   };
 
   // =========================================================================
-  // ACT II — POLYNOMIAL FIT: UNDERFITTING / GOOD FIT / OVERFITTING + L2
+  // ACT II — OPEN-SPACE 3D LIQUID RIBBON FIT & RESIDUAL LASER CURTAINS
   // =========================================================================
   function solveLinear(A, b) {
     const n = b.length, M = A.map((r, i) => [...r, b[i]]);
@@ -729,448 +738,481 @@
     return M.map(r => r[n]);
   }
   const actFit = {
-    seed: 108, degree: 3, targetDeg: 3, useL2: false,
-    train: [], test: [], weights: [], trainMSE: 0, testMSE: 0, curvePts: [],
-    init() { this.resample(); },
+    seed: 108, degree: 3, useL2: false, t: 0,
+    train: [], test: [], targetY: new Float32Array(96), curY: new Float32Array(96),
+    trainMSE: 0, testMSE: 0,
+    init() { this.resample(); this.curY.set(this.targetY); },
     resample() {
       const rng = mulberry32(this.seed);
       const gauss = () => Math.sqrt(-2 * Math.log(Math.max(1e-6, rng()))) * Math.cos(2 * Math.PI * rng());
-      this.train = []; this.test = [];
-      for (let i = 0; i < 12; i++) {
-        const x = -0.95 + (i / 11) * 1.9 + (rng() - 0.5) * 0.04;
-        this.train.push({ x, y: Math.sin(Math.PI * x) + gauss() * 0.22 });
-      }
-      for (let i = 0; i < 10; i++) {
-        const x = -0.86 + (i / 9) * 1.72 + (rng() - 0.5) * 0.08;
-        this.test.push({ x, y: Math.sin(Math.PI * x) + gauss() * 0.20 });
-      }
+      this.train = Array.from({ length: 12 }, (_, i) => { const x = -0.95 + (i / 11) * 1.9 + (rng() - 0.5) * 0.04; return { x, y: Math.sin(Math.PI * x) + gauss() * 0.22 }; });
+      this.test = Array.from({ length: 10 }, (_, i) => { const x = -0.86 + (i / 9) * 1.72 + (rng() - 0.5) * 0.08; return { x, y: Math.sin(Math.PI * x) + gauss() * 0.20 }; });
       this.solve();
     },
     solve() {
-      const d = Math.round(clamp(this.degree, 1, 10)), m = d + 1;
-      const lam = this.useL2 ? 0.32 : 1e-6;
-      const A = Array.from({ length: m }, () => new Array(m).fill(0));
-      const b = new Array(m).fill(0);
+      const d = Math.round(clamp(this.degree, 1, 10)), m = d + 1, lam = this.useL2 ? 0.34 : 1e-6;
+      const A = Array.from({ length: m }, () => new Array(m).fill(0)), b = new Array(m).fill(0);
       for (const pt of this.train) {
         const phi = Array.from({ length: m }, (_, k) => Math.pow(pt.x, k));
         for (let i = 0; i < m; i++) { b[i] += phi[i] * pt.y; for (let j = 0; j < m; j++) A[i][j] += phi[i] * phi[j]; }
       }
       for (let i = 1; i < m; i++) A[i][i] += lam;
-      this.weights = solveLinear(A, b);
-      const pred = x => this.weights.reduce((s, w, k) => s + w * Math.pow(x, k), 0);
-      this.trainMSE = this.train.reduce((s, p) => s + (pred(p.x) - p.y) ** 2, 0) / this.train.length;
-      this.testMSE = this.test.reduce((s, p) => s + (pred(p.x) - p.y) ** 2, 0) / this.test.length;
-      this.curvePts = Array.from({ length: 120 }, (_, i) => { const x = -1.04 + (i / 119) * 2.08; return { x, y: pred(x) }; });
+      const w = solveLinear(A, b);
+      this.pred = x => w.reduce((s, wk, k) => s + wk * Math.pow(x, k), 0);
+      this.trainMSE = this.train.reduce((s, p) => s + (this.pred(p.x) - p.y) ** 2, 0) / this.train.length;
+      this.testMSE = this.test.reduce((s, p) => s + (this.pred(p.x) - p.y) ** 2, 0) / this.test.length;
+      for (let i = 0; i < 96; i++) { const x = -1.04 + (i / 95) * 2.08; this.targetY[i] = clamp(this.pred(x), -2.2, 2.2); }
     },
     setDeg(d, l2 = false) {
       this.degree = d; this.useL2 = l2; this.solve();
-      document.getElementById('poly-deg').value = d;
-      document.getElementById('deg-val').textContent = d;
+      document.getElementById('poly-deg').value = d; document.getElementById('deg-val').textContent = d;
       document.getElementById('btn-l2').classList.toggle('btn-active', l2);
     },
-    step() {},
+    step(dt) {
+      this.t += dt;
+      for (let i = 0; i < 96; i++) this.curY[i] = lerp(this.curY[i], this.targetY[i], clamp(dt * 4.5, 0, 1));
+    },
     render(ctx, w, h) {
-      const wide = w >= 768, offX = wide ? defShift * w * 0.16 : 0, offY = wide ? 0 : defShift * h * 0.13;
-      const scale = lerp(1, wide ? 0.78 : 0.72, defShift);
-      const pw = Math.min(w - 44, 780) * scale, ph = Math.min(h * 0.54, 380) * scale;
-      const x0 = w * 0.5 - pw * 0.5 + offX, y0 = h * 0.49 - ph * 0.5 + offY;
+      const wide = w >= 768;
+      const cx = w * 0.5 + (wide ? defShift * w * 0.165 : 0);
+      const cy = h * 0.50 + (wide ? -defShift * h * 0.02 : defShift * h * 0.14);
+      const sc = Math.min(w, h) * 0.165 * lerp(1, wide ? 0.78 : 0.70, defShift);
+      const yaw = Math.sin(this.t * 0.22) * 0.18, pitch = 0.24 + Math.cos(this.t * 0.18) * 0.04;
+      const pr = (x, y, z) => proj3D(x * 2.9, y * 1.15, z, yaw, pitch, cx, cy, sc, 10.5);
+      const rgb = this.testMSE > 0.35 ? P.cRose : (this.degree <= 1 ? P.cWarm : P.cMint);
 
-      ctx.save(); ctx.beginPath(); ctx.roundRect(x0, y0, pw, ph, 20); ctx.fillStyle = P.cardBg; ctx.fill();
-      ctx.strokeStyle = P.gridStrong; ctx.lineWidth = 1; ctx.stroke(); ctx.clip();
+      spotlight(ctx, cx, cy, Math.min(w, h) * 0.52, rgb, 0.16, 0.08);
 
-      const mx = x => x0 + 36 + ((x + 1.05) / 2.1) * (pw - 72);
-      const my = y => y0 + ph * 0.5 - clamp(y, -2.0, 2.0) * (ph * 0.24);
-
-      // Grid
+      // Subtle floating glass horizon grid
       ctx.strokeStyle = P.grid; ctx.lineWidth = 1;
-      [-1, 0, 1].forEach(yv => { ctx.beginPath(); ctx.moveTo(x0 + 24, my(yv)); ctx.lineTo(x0 + pw - 24, my(yv)); ctx.stroke(); });
+      for (let gx = -1; gx <= 1.01; gx += 0.25) { const a = pr(gx, -1.25, -1.6), b = pr(gx, -1.25, 1.6); ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke(); }
+      for (let gz = -1.6; gz <= 1.61; gz += 0.4) { const a = pr(-1.05, -1.25, gz), b = pr(1.05, -1.25, gz); ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke(); }
 
-      // True ground truth dashed sine wave
-      ctx.setLineDash([5, 5]); ctx.strokeStyle = P.muted; ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      for (let i = 0; i <= 80; i++) { const x = -1.04 + (i / 80) * 2.08; if (i === 0) ctx.moveTo(mx(x), my(Math.sin(Math.PI * x))); else ctx.lineTo(mx(x), my(Math.sin(Math.PI * x))); }
-      ctx.stroke(); ctx.setLineDash([]);
+      // True ground truth dashed sine ribbon
+      ctx.save(); ctx.setLineDash([5, 5]); ctx.strokeStyle = P.muted; ctx.lineWidth = 1.6; ctx.beginPath();
+      for (let i = 0; i <= 80; i++) { const x = -1.04 + (i / 80) * 2.08; const p = pr(x, Math.sin(Math.PI * x), -0.32); if (i === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy); }
+      ctx.stroke(); ctx.restore();
 
-      // Fitted model curve
-      const col = this.testMSE > 0.35 ? P.rose : (this.degree <= 1 ? P.warm : P.mint);
-      ctx.strokeStyle = col; ctx.lineWidth = 3.0;
-      ctx.beginPath();
-      this.curvePts.forEach((p, i) => { if (i === 0) ctx.moveTo(mx(p.x), my(p.y)); else ctx.lineTo(mx(p.x), my(p.y)); });
-      ctx.stroke();
-
-      // Train points (solid circles) & Test points (diamonds/rings)
-      for (const p of this.train) {
-        ctx.fillStyle = P.primary; ctx.strokeStyle = isLight ? '#fffdf8' : '#0a0e18'; ctx.lineWidth = 1.6;
-        ctx.beginPath(); ctx.arc(mx(p.x), my(p.y), 5.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      // Liquid 3D Fitted Silk Ribbon (15 glowing parallel strands!)
+      for (let r = -7; r <= 7; r++) {
+        const dz = r * 0.11, edge = 1 - Math.abs(r) / 8;
+        ctx.beginPath();
+        for (let i = 0; i < 96; i++) {
+          const x = -1.04 + (i / 95) * 2.08;
+          const wave = Math.sin(x * 3.0 - this.t * 1.4 + r * 0.45) * 0.025 * Math.abs(r);
+          const p = pr(x, this.curY[i] + wave, dz);
+          if (i === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+        }
+        if (r === 0 && !isLight) {
+          ctx.save(); ctx.globalCompositeOperation = 'lighter';
+          ctx.strokeStyle = rgba(rgb, 0.34); ctx.lineWidth = 10; ctx.stroke();
+          ctx.strokeStyle = '#fffaf0'; ctx.lineWidth = 2.4; ctx.stroke(); ctx.restore();
+        } else {
+          ctx.strokeStyle = rgba(rgb, r === 0 ? 0.96 : 0.28 * edge); ctx.lineWidth = r === 0 ? 2.6 : 0.9; ctx.stroke();
+        }
       }
+
+      // Dramatic glowing Test-Error residual laser rods!
+      ctx.save(); if (!isLight) ctx.globalCompositeOperation = 'lighter';
       for (const p of this.test) {
-        ctx.fillStyle = P.warm; ctx.strokeStyle = isLight ? '#fffdf8' : '#0a0e18'; ctx.lineWidth = 1.6;
-        const px = mx(p.x), py = my(p.y);
-        ctx.beginPath(); ctx.moveTo(px, py - 6); ctx.lineTo(px + 6, py); ctx.lineTo(px, py + 6); ctx.lineTo(px - 6, py); ctx.closePath(); ctx.fill(); ctx.stroke();
+        const idx = clamp(Math.round(((p.x + 1.04) / 2.08) * 95), 0, 95);
+        const yHat = this.curY[idx];
+        const a = pr(p.x, p.y, 0.08), b = pr(p.x, yHat, 0.08);
+        const err = Math.abs(p.y - yHat);
+        ctx.strokeStyle = rgba(err > 0.4 ? P.cRose : P.cWarm, clamp(0.28 + err * 0.6, 0.28, 0.92));
+        ctx.lineWidth = 1.4 + clamp(err * 1.5, 0, 2.2);
+        ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+      }
+      ctx.restore();
+
+      // Train spheres & Test diamond crystals
+      for (const p of this.train) { const q = pr(p.x, p.y, 0.02); glowDot(ctx, q.sx, q.sy, 4.4 * q.p, P.cPrimary); }
+      for (const p of this.test) {
+        const q = pr(p.x, p.y, 0.08), sz = 6.2 * q.p;
+        ctx.fillStyle = P.warm; ctx.strokeStyle = isLight ? '#fffdf8' : '#080e18'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(q.sx, q.sy - sz); ctx.lineTo(q.sx + sz, q.sy); ctx.lineTo(q.sx, q.sy + sz); ctx.lineTo(q.sx - sz, q.sy); ctx.closePath(); ctx.fill(); ctx.stroke();
       }
 
-      // Status HUD inside top of card
-      const status = this.degree <= 1 ? '欠拟合（太简单）' : (this.testMSE > 0.35 ? '严重过拟合（死记硬背！）' : (this.useL2 ? 'L2 正则化平滑拟合' : '泛化良好（恰到好处）'));
-      ctx.fillStyle = col; ctx.font = '600 13px -apple-system, "PingFang SC", sans-serif'; ctx.textAlign = 'left';
-      ctx.fillText(`阶数 ${this.degree}${this.useL2 ? ' + L2' : ''} · ${status}`, x0 + 22, y0 + 28);
-      ctx.font = '12px ui-monospace, Menlo, monospace'; ctx.textAlign = 'right';
-      ctx.fillStyle = P.primary; ctx.fillText(`● 练习误差 ${this.trainMSE.toFixed(3)}`, x0 + pw - 165, y0 + 28);
-      ctx.fillStyle = P.warm; ctx.fillText(`◆ 考试误差 ${this.testMSE.toFixed(3)}`, x0 + pw - 22, y0 + 28);
-
-      ctx.fillStyle = P.muted; ctx.textAlign = 'left'; ctx.font = '12px -apple-system, "PingFang SC", sans-serif';
-      ctx.fillText('虚线 = 真实规律   ● 蓝圆 = 训练题   ◆ 橙菱 = 没见过的新考题', x0 + 22, y0 + ph - 14);
-      ctx.restore();
+      // Open-air floating readout strip
+      if (defShift < 0.5) {
+        const status = this.degree <= 1 ? '欠拟合（太简单）' : (this.testMSE > 0.35 ? '严重过拟合（死记硬背！）' : (this.useL2 ? 'L2 正则化平滑拟合' : '泛化良好（恰到好处）'));
+        ctx.textAlign = 'center'; ctx.font = '600 13px -apple-system, "PingFang SC", sans-serif'; ctx.fillStyle = rgba(rgb, 0.96);
+        ctx.fillText(`阶数 ${this.degree}${this.useL2 ? ' + L2' : ''}  ·  ${status}`, cx, cy - Math.min(w, h) * 0.30);
+        ctx.font = '12px ui-monospace, Menlo, monospace'; ctx.fillStyle = P.muted;
+        ctx.fillText(`● 练习误差 ${this.trainMSE.toFixed(3)}     ◆ 考试误差 ${this.testMSE.toFixed(3)}     虚线=真实规律`, cx, cy - Math.min(w, h) * 0.30 + 20);
+      }
     }
   };
 
   // =========================================================================
-  // ACT III — LLM PRINCIPLES: TOKEN SPACE, SELF-ATTENTION, TEMPERATURE
+  // ACT III — 3D SEMANTIC GALAXY, LIGHT-ARC ATTENTION & PROBABILITY BLADES
   // =========================================================================
   const actLLM = {
-    sub: 'attn', // 'tok' | 'attn' | 'temp'
-    t: 0,
+    sub: 'attn', t: 0, focusTok: 7, temp: 0.8, pickedIdx: 0, pickTimer: 0,
     tokens: ['小猫', '坐', '在', '垫子', '上', '，', '因为', '它', '很', '软'],
-    // Hand-calibrated realistic attention weights (rows sum to 1)
     attnMat: [
-      [0.42, 0.16, 0.04, 0.12, 0.04, 0.02, 0.04, 0.10, 0.03, 0.03],
-      [0.36, 0.24, 0.10, 0.18, 0.05, 0.02, 0.01, 0.02, 0.01, 0.01],
-      [0.08, 0.28, 0.18, 0.30, 0.12, 0.01, 0.01, 0.01, 0.01, 0.00],
-      [0.14, 0.14, 0.12, 0.32, 0.08, 0.02, 0.02, 0.06, 0.02, 0.08],
-      [0.08, 0.16, 0.16, 0.42, 0.12, 0.02, 0.01, 0.01, 0.01, 0.01],
-      [0.12, 0.12, 0.06, 0.16, 0.08, 0.22, 0.12, 0.06, 0.03, 0.03],
-      [0.10, 0.12, 0.04, 0.12, 0.04, 0.14, 0.22, 0.10, 0.06, 0.06],
-      [0.18, 0.04, 0.02, 0.56, 0.03, 0.02, 0.05, 0.04, 0.02, 0.04], // 它 -> 垫子 (0.56!)
-      [0.06, 0.02, 0.01, 0.22, 0.02, 0.02, 0.04, 0.18, 0.19, 0.24],
-      [0.08, 0.02, 0.01, 0.50, 0.02, 0.02, 0.02, 0.14, 0.09, 0.10], // 软 -> 垫子 (0.50!)
+      [0.42,0.16,0.04,0.12,0.04,0.02,0.04,0.10,0.03,0.03],
+      [0.36,0.24,0.10,0.18,0.05,0.02,0.01,0.02,0.01,0.01],
+      [0.08,0.28,0.18,0.30,0.12,0.01,0.01,0.01,0.01,0.00],
+      [0.14,0.14,0.12,0.32,0.08,0.02,0.02,0.06,0.02,0.08],
+      [0.08,0.16,0.16,0.42,0.12,0.02,0.01,0.01,0.01,0.01],
+      [0.12,0.12,0.06,0.16,0.08,0.22,0.12,0.06,0.03,0.03],
+      [0.10,0.12,0.04,0.12,0.04,0.14,0.22,0.10,0.06,0.06],
+      [0.18,0.04,0.02,0.56,0.03,0.02,0.05,0.04,0.02,0.04],
+      [0.06,0.02,0.01,0.22,0.02,0.02,0.04,0.18,0.19,0.24],
+      [0.08,0.02,0.01,0.50,0.02,0.02,0.02,0.14,0.09,0.10],
     ],
-    focusTok: 7,
     embedPts: [
-      { w: '小猫', x: -0.58, y: -0.35, g: '动物' }, { w: '小狗', x: -0.44, y: -0.46, g: '动物' }, { w: '狐狸', x: -0.66, y: -0.18, g: '动物' },
-      { w: '垫子', x: 0.46, y: -0.38, g: '家居' },  { w: '沙发', x: 0.62, y: -0.24, g: '家居' },  { w: '枕头', x: 0.36, y: -0.52, g: '家居' },
-      { w: '国王', x: -0.22, y: 0.48, g: '人物' },  { w: '王后', x: 0.18, y: 0.50, g: '人物' },
-      { w: '男人', x: -0.24, y: 0.20, g: '人物' },  { w: '女人', x: 0.16, y: 0.22, g: '人物' },
-      { w: '柔软', x: 0.55, y: 0.32, g: '形容' },  { w: '温暖', x: 0.68, y: 0.16, g: '形容' },
+      { w: '小猫', x: -1.65, y: -0.65, z: -0.5, g: 'cMint' }, { w: '小狗', x: -1.25, y: -0.95, z: -0.1, g: 'cMint' }, { w: '狐狸', x: -1.85, y: -0.25, z: 0.3, g: 'cMint' },
+      { w: '垫子', x: 1.45,  y: -0.75, z: -0.4, g: 'cWarm' }, { w: '沙发', x: 1.85,  y: -0.42, z: 0.25, g: 'cWarm' }, { w: '枕头', x: 1.15,  y: -1.08, z: 0.2, g: 'cWarm' },
+      { w: '国王', x: -0.75, y: 0.95,  z: 0.25, g: 'cViolet' }, { w: '王后', x: 0.55, y: 1.00, z: -0.15, g: 'cViolet' },
+      { w: '男人', x: -0.78, y: 0.22,  z: 0.35, g: 'cViolet' }, { w: '女人', x: 0.52, y: 0.27, z: -0.05, g: 'cViolet' },
+      { w: '柔软', x: 1.55,  y: 0.72,  z: -0.6, g: 'cPrimary' }, { w: '温暖', x: 1.85, y: 0.38, z: -0.2, g: 'cPrimary' },
     ],
     nextLogits: [
-      { w: '好', z: 3.9 }, { w: '不错', z: 3.3 }, { w: '晴朗', z: 2.8 },
-      { w: '舒服', z: 2.2 }, { w: '凉快', z: 1.5 }, { w: '热', z: 0.8 },
-      { w: '奇妙', z: 0.2 }, { w: '离谱', z: -0.4 },
+      { w: '好', z: 3.9 }, { w: '不错', z: 3.3 }, { w: '晴朗', z: 2.8 }, { w: '舒服', z: 2.2 },
+      { w: '凉快', z: 1.5 }, { w: '热', z: 0.8 }, { w: '奇妙', z: 0.2 }, { w: '离谱', z: -0.4 },
     ],
-    temp: 0.8,
-    pickedIdx: 0, pickTimer: 0,
+    barVis: new Float32Array(8),
+    getProbs() {
+      const mx = Math.max(...this.nextLogits.map(x => x.z));
+      const exps = this.nextLogits.map(x => Math.exp((x.z - mx) / Math.max(0.12, this.temp)));
+      const sum = exps.reduce((a, b) => a + b, 0); return exps.map(e => e / sum);
+    },
     step(dt) {
       this.t += dt;
+      const probs = this.getProbs();
+      for (let i = 0; i < 8; i++) this.barVis[i] = lerp(this.barVis[i], probs[i], clamp(dt * 6, 0, 1));
       if (this.sub === 'temp') {
         this.pickTimer += dt;
-        if (this.pickTimer > 1.15) {
-          this.pickTimer = 0;
-          const probs = this.getProbs();
-          let r = Math.random(), acc = 0;
+        if (this.pickTimer > 1.2) {
+          this.pickTimer = 0; let r = Math.random(), acc = 0;
           for (let i = 0; i < probs.length; i++) { acc += probs[i]; if (r <= acc) { this.pickedIdx = i; break; } }
         }
       }
     },
-    getProbs() {
-      const mx = Math.max(...this.nextLogits.map(x => x.z));
-      const exps = this.nextLogits.map(x => Math.exp((x.z - mx) / Math.max(0.12, this.temp)));
-      const sum = exps.reduce((a, b) => a + b, 0);
-      return exps.map(e => e / sum);
-    },
     render(ctx, w, h) {
-      const wide = w >= 768, offX = wide ? defShift * w * 0.16 : 0, offY = wide ? 0 : defShift * h * 0.12;
-      const scale = lerp(1, wide ? 0.80 : 0.72, defShift);
+      const wide = w >= 768;
+      const cx = w * 0.5 + (wide ? defShift * w * 0.16 : 0);
+      const cy = h * 0.51 + (wide ? -defShift * h * 0.02 : defShift * h * 0.14);
 
       if (this.sub === 'tok') {
-        // 2D Semantic Embedding Space
-        const pw = Math.min(w - 44, 760) * scale, ph = Math.min(h * 0.56, 390) * scale;
-        const x0 = w * 0.5 - pw * 0.5 + offX, y0 = h * 0.49 - ph * 0.5 + offY;
-        ctx.save(); ctx.beginPath(); ctx.roundRect(x0, y0, pw, ph, 20); ctx.fillStyle = P.cardBg; ctx.fill();
-        ctx.strokeStyle = P.gridStrong; ctx.stroke(); ctx.clip();
-        const mx = x => x0 + pw * 0.5 + x * pw * 0.42, my = y => y0 + ph * 0.52 - y * ph * 0.40;
-        const gCol = { '动物': P.mint, '家居': P.warm, '人物': P.violet, '形容': P.primary };
+        // 3D Rotating Semantic Galaxy Starfield!
+        const yaw = this.t * 0.22, pitch = 0.18 + Math.sin(this.t * 0.2) * 0.08;
+        const sc = Math.min(w, h) * 0.175 * lerp(1, wide ? 0.78 : 0.70, defShift);
+        const pr = pt => proj3D(pt.x, pt.y + Math.sin(this.t * 0.9 + pt.x) * 0.05, pt.z, yaw, pitch, cx, cy, sc, 9.0);
+        spotlight(ctx, cx, cy, Math.min(w, h) * 0.5, P.cViolet, 0.14, 0.06);
 
-        // Analogy vector arrows: 男人->女人 // 国王->王后
-        const drawVec = (a, b) => {
-          const p1 = this.embedPts.find(q => q.w === a), p2 = this.embedPts.find(q => q.w === b);
-          ctx.setLineDash([4, 4]); ctx.strokeStyle = P.violet; ctx.lineWidth = 1.6;
-          ctx.beginPath(); ctx.moveTo(mx(p1.x), my(p1.y)); ctx.lineTo(mx(p2.x), my(p2.y)); ctx.stroke(); ctx.setLineDash([]);
+        // Ambient cluster nebulae
+        const drawCluster = (a, b) => {
+          const p1 = pr(this.embedPts.find(q => q.w === a)), p2 = pr(this.embedPts.find(q => q.w === b));
+          ctx.setLineDash([4, 4]); ctx.strokeStyle = rgba(P.cViolet, 0.72); ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke(); ctx.setLineDash([]);
+          const ptT = (this.t * 0.6) % 1;
+          glowDot(ctx, lerp(p1.sx, p2.sx, ptT), lerp(p1.sy, p2.sy, ptT), 3.0, P.cViolet);
         };
-        drawVec('男人', '女人'); drawVec('国王', '王后');
-        ctx.fillStyle = P.violet; ctx.font = '12px -apple-system, "PingFang SC", sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('性别方向平行！国王 − 男人 + 女人 ≈ 王后', x0 + pw * 0.5 - 12, my(0.35) + 4);
+        drawCluster('男人', '女人'); drawCluster('国王', '王后');
 
-        // Soft cluster halos
-        ctx.font = '600 13px -apple-system, "PingFang SC", sans-serif';
-        this.embedPts.forEach((pt, idx) => {
-          const driftX = Math.sin(this.t * 0.9 + idx) * 4, driftY = Math.cos(this.t * 0.7 + idx) * 4;
-          const px = mx(pt.x) + driftX, py = my(pt.y) + driftY, c = gCol[pt.g];
-          ctx.fillStyle = c; ctx.globalAlpha = 0.14; ctx.beginPath(); ctx.arc(px, py, 24, 0, Math.PI * 2); ctx.fill();
-          ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = P.ink; ctx.fillText(pt.w, px, py - 11);
+        // Soft glowing constellation links inside clusters
+        const pairs = [['小猫','小狗'],['小狗','狐狸'],['小猫','狐狸'],['垫子','沙发'],['沙发','枕头'],['柔软','温暖'],['国王','男人'],['王后','女人']];
+        ctx.lineWidth = 1;
+        pairs.forEach(([a, b]) => {
+          const pa = this.embedPts.find(q => q.w === a), pb = this.embedPts.find(q => q.w === b);
+          const qa = pr(pa), qb = pr(pb);
+          ctx.strokeStyle = rgba(P[pa.g], 0.30); ctx.beginPath(); ctx.moveTo(qa.sx, qa.sy); ctx.lineTo(qb.sx, qb.sy); ctx.stroke();
         });
-        ctx.fillStyle = P.muted; ctx.textAlign = 'left'; ctx.font = '12px -apple-system, "PingFang SC", sans-serif';
-        ctx.fillText('意思越相近的词，在高维空间坐标越靠近', x0 + 20, y0 + 28);
-        ctx.restore();
-      } else if (this.sub === 'attn') {
-        // Self-Attention Glowing Bezier Arcs!
-        const pw = Math.min(w - 40, 880), ph = Math.min(h * 0.58, 390);
-        const x0 = (w - pw) * 0.5, y0 = h * 0.50 - ph * 0.5;
-        ctx.save(); ctx.beginPath(); ctx.roundRect(x0, y0, pw, ph, 20); ctx.fillStyle = P.cardBg; ctx.fill();
-        ctx.strokeStyle = P.gridStrong; ctx.stroke(); ctx.clip();
 
-        const n = this.tokens.length, tokY = y0 + ph * 0.64;
-        const posX = i => x0 + 48 + (i / (n - 1)) * (pw - 96);
+        // Depth-sorted glowing token stars
+        const sorted = this.embedPts.map(pt => ({ pt, q: pr(pt) })).sort((a, b) => b.q.z - a.q.z);
+        sorted.forEach(({ pt, q }) => {
+          glowDot(ctx, q.sx, q.sy, 5.2 * q.p, P[pt.g]);
+          ctx.fillStyle = P.ink; ctx.font = `600 ${Math.max(12, Math.round(13.5 * q.p))}px -apple-system, "PingFang SC", sans-serif`; ctx.textAlign = 'center';
+          ctx.fillText(pt.w, q.sx, q.sy - 13 * q.p);
+        });
+        if (defShift < 0.5) {
+          ctx.fillStyle = P.violet; ctx.font = '12.5px -apple-system, "PingFang SC", sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('平行关系向量：国王 − 男人 + 女人 ≈ 王后', cx, cy + Math.min(w, h) * 0.30);
+        }
+      } else if (this.sub === 'attn') {
+        // Cathedral of Glowing Light-Arcs (open space, NO card box!)
+        const span = Math.min(w - 60, 860), n = this.tokens.length, tokY = h * 0.60;
+        const posX = i => w * 0.5 - span * 0.5 + (i / (n - 1)) * span;
         const weights = this.attnMat[this.focusTok];
 
-        // Attention arcs from focused token to every token
+        spotlight(ctx, posX(this.focusTok), tokY - 80, 260, P.cWarm, 0.16, 0.08);
+        // Subtle architectural baseline
+        ctx.strokeStyle = P.gridStrong; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(posX(0) - 24, tokY); ctx.lineTo(posX(n - 1) + 24, tokY); ctx.stroke();
+
+        // Luminous silk Bezier arcs + traveling photon beads!
+        ctx.save(); if (!isLight) ctx.globalCompositeOperation = 'lighter';
         for (let j = 0; j < n; j++) {
-          const wv = weights[j]; if (wv < 0.03) continue;
+          const wv = weights[j]; if (wv < 0.03 || j === this.focusTok) continue;
           const ax = posX(this.focusTok), bx = posX(j), dist = Math.abs(ax - bx);
-          const peakY = tokY - Math.max(40, dist * 0.42 + wv * 65);
-          ctx.strokeStyle = j === 3 && this.focusTok === 7 ? P.warm : P.primary;
-          ctx.globalAlpha = clamp(wv * 1.45, 0.14, 0.96);
-          ctx.lineWidth = 1.2 + wv * 8.5;
-          ctx.beginPath(); ctx.moveTo(ax, tokY - 22); ctx.quadraticCurveTo((ax + bx) * 0.5, peakY, bx, tokY - 22); ctx.stroke();
-          if (wv >= 0.16 && j !== this.focusTok) {
-            ctx.globalAlpha = 1; ctx.fillStyle = j === 3 ? P.warm : P.primary;
-            ctx.font = '600 12px ui-monospace, Menlo, monospace'; ctx.textAlign = 'center';
-            ctx.fillText(`${Math.round(wv * 100)}%`, (ax + bx) * 0.5, (tokY - 22 + peakY) * 0.5 - 4);
+          const isHero = (this.focusTok === 7 && j === 3) || (this.focusTok === 9 && j === 3);
+          const rgb = isHero ? P.cWarm : P.cPrimary;
+          const peakY = tokY - Math.max(68, dist * 0.52 + wv * 110);
+          const qx = (ax + bx) * 0.5;
+          ctx.strokeStyle = rgba(rgb, clamp(wv * 0.55, 0.08, 0.35)); ctx.lineWidth = 4 + wv * 14;
+          ctx.beginPath(); ctx.moveTo(ax, tokY - 22); ctx.quadraticCurveTo(qx, peakY, bx, tokY - 22); ctx.stroke();
+          ctx.strokeStyle = rgba(rgb, clamp(wv * 1.4, 0.2, 0.96)); ctx.lineWidth = 1.2 + wv * 3.2;
+          ctx.beginPath(); ctx.moveTo(ax, tokY - 22); ctx.quadraticCurveTo(qx, peakY, bx, tokY - 22); ctx.stroke();
+
+          // Continuous streaming light photons from attended word -> focused word!
+          const cnt = Math.max(1, Math.round(wv * 6));
+          for (let k = 0; k < cnt; k++) {
+            const u = (this.t * (0.38 + wv * 0.5) + k / cnt) % 1;
+            const px = (1 - u) * (1 - u) * bx + 2 * (1 - u) * u * qx + u * u * ax;
+            const py = (1 - u) * (1 - u) * (tokY - 22) + 2 * (1 - u) * u * peakY + u * u * (tokY - 22);
+            ctx.fillStyle = isLight ? rgba(rgb, 0.9) : '#fff8e8';
+            ctx.beginPath(); ctx.arc(px, py, 2.0 + wv * 2.6, 0, Math.PI * 2); ctx.fill();
+          }
+          if (wv >= 0.16) {
+            ctx.globalAlpha = 1; ctx.fillStyle = rgba(rgb, 0.98);
+            ctx.font = '600 12.5px ui-monospace, Menlo, monospace'; ctx.textAlign = 'center';
+            ctx.fillText(`${Math.round(wv * 100)}%`, qx, (tokY - 22 + peakY) * 0.5 - 8);
           }
         }
-        ctx.globalAlpha = 1;
+        ctx.restore();
 
-        // Token pills
+        // Floating glowing token nodes
         this.tokens.forEach((tk, i) => {
           const px = posX(i), isF = i === this.focusTok, wv = weights[i];
-          const pillW = Math.min(62, (pw - 84) / n - 4);
-          ctx.fillStyle = isF ? P.primary : (wv > 0.35 ? P.warm : (isLight ? 'rgba(23,22,20,0.06)' : 'rgba(255,255,255,0.08)'));
-          ctx.beginPath(); ctx.roundRect(px - pillW * 0.5, tokY - 18, pillW, 36, 10); ctx.fill();
-          ctx.fillStyle = (isF || wv > 0.35) ? (isLight ? '#fffdf8' : '#08101a') : P.ink;
-          ctx.font = `${isF ? 700 : 500} 14px -apple-system, "PingFang SC", sans-serif`; ctx.textAlign = 'center';
-          ctx.fillText(tk, px, tokY + 5);
-          // Tiny weight bar underneath
-          ctx.fillStyle = wv > 0.35 ? P.warm : P.primary;
-          ctx.fillRect(px - pillW * 0.4, tokY + 28, pillW * 0.8 * clamp(wv * 1.5, 0.05, 1), 4);
+          const isHot = wv > 0.35 && !isF;
+          const rgb = isF ? P.cPrimary : (isHot ? P.cWarm : P.cPrimary);
+          glowDot(ctx, px, tokY, isF ? 6.5 : (isHot ? 5.5 : 3.2), rgb);
+          ctx.fillStyle = isF ? P.primary : (isHot ? P.warm : P.ink);
+          ctx.font = `${isF || isHot ? 700 : 500} ${isF ? 19 : 16}px "Georgia", "Songti SC", sans-serif`; ctx.textAlign = 'center';
+          ctx.fillText(tk, px, tokY + 34);
+          // Delicate vertical intensity spike underneath
+          const bh = wv * 48;
+          ctx.fillStyle = rgba(rgb, isF || isHot ? 0.8 : 0.32);
+          ctx.fillRect(px - 2, tokY + 46, 4, bh);
         });
-
-        ctx.fillStyle = P.muted; ctx.textAlign = 'left'; ctx.font = '12.5px -apple-system, "PingFang SC", sans-serif';
-        ctx.fillText(`当前焦点词：「${this.tokens[this.focusTok]}」 — 点击或悬停任意词切换注意力`, x0 + 22, y0 + 28);
-        ctx.fillStyle = P.warm; ctx.textAlign = 'center'; ctx.font = '13px -apple-system, "PingFang SC", sans-serif';
-        ctx.fillText('模型通过 Self-Attention 让代词自动锁定指代对象', x0 + pw * 0.5, y0 + ph - 22);
-        ctx.restore();
+        ctx.fillStyle = P.muted; ctx.font = '12px -apple-system, "PingFang SC", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(`当前焦点：「${this.tokens[this.focusTok]}」 · 自由探索模式下点击任意词语切换注意力`, w * 0.5, tokY + 114);
       } else {
-        // Next-Token Prediction + Temperature softmax bars
-        const pw = Math.min(w - 44, 780), ph = Math.min(h * 0.56, 380);
-        const x0 = (w - pw) * 0.5, y0 = h * 0.49 - ph * 0.5;
-        ctx.save(); ctx.beginPath(); ctx.roundRect(x0, y0, pw, ph, 20); ctx.fillStyle = P.cardBg; ctx.fill();
-        ctx.strokeStyle = P.gridStrong; ctx.stroke(); ctx.clip();
-        const probs = this.getProbs();
+        // Volumetric 3D Energy Blades for Next-Token Probability & Temperature
+        const n = this.nextLogits.length, span = Math.min(w - 80, 720), baseY = h * 0.68;
+        const posX = i => w * 0.5 - span * 0.5 + (i / (n - 1)) * span;
+        const maxH = Math.min(h * 0.36, 250);
         const picked = this.nextLogits[this.pickedIdx].w;
-        ctx.fillStyle = P.ink; ctx.font = '600 18px "Georgia", "Songti SC", serif'; ctx.textAlign = 'left';
-        ctx.fillText('今天天气真 ', x0 + 24, y0 + 38);
-        const tw = ctx.measureText('今天天气真 ').width;
-        ctx.fillStyle = P.warm; ctx.fillText(picked, x0 + 24 + tw, y0 + 38);
-        ctx.fillStyle = P.muted; ctx.font = '12px ui-monospace, Menlo, monospace'; ctx.textAlign = 'right';
         const modeTxt = this.temp < 0.45 ? '保守严谨' : this.temp > 1.25 ? '天马行空' : '均衡自然';
-        ctx.fillText(`Temperature T = ${this.temp.toFixed(2)}（${modeTxt}）`, x0 + pw - 24, y0 + 36);
 
-        const topY = y0 + 66, rowH = (ph - 92) / probs.length;
-        probs.forEach((pv, i) => {
-          const y = topY + i * rowH, isPick = i === this.pickedIdx;
-          const barMax = pw - 170;
-          ctx.fillStyle = isPick ? P.warm : P.ink; ctx.font = `${isPick ? 700 : 500} 13px -apple-system, "PingFang SC", sans-serif`; ctx.textAlign = 'left';
-          ctx.fillText(this.nextLogits[i].w, x0 + 26, y + rowH * 0.62);
-          ctx.fillStyle = P.grid; ctx.beginPath(); ctx.roundRect(x0 + 86, y + 6, barMax, rowH - 12, 6); ctx.fill();
-          ctx.fillStyle = isPick ? P.warm : P.primary; ctx.beginPath(); ctx.roundRect(x0 + 86, y + 6, Math.max(4, barMax * pv), rowH - 12, 6); ctx.fill();
-          ctx.fillStyle = P.muted; ctx.font = '12px ui-monospace, Menlo, monospace'; ctx.textAlign = 'right';
-          ctx.fillText(`${(pv * 100).toFixed(1)}%`, x0 + pw - 24, y + rowH * 0.62);
+        spotlight(ctx, posX(this.pickedIdx), baseY - this.barVis[this.pickedIdx] * maxH * 0.5, 220, P.cWarm, 0.22, 0.10);
+
+        // Prompt headline floating cleanly above
+        ctx.textAlign = 'center'; ctx.font = '400 28px "Georgia", "Songti SC", serif';
+        ctx.fillStyle = P.ink; ctx.fillText(`今天天气真「 ${picked} 」`, w * 0.5, h * 0.24);
+        ctx.font = '12.5px ui-monospace, Menlo, monospace'; ctx.fillStyle = P.warm;
+        ctx.fillText(`Temperature T = ${this.temp.toFixed(2)}  ·  ${modeTxt}`, w * 0.5, h * 0.24 + 26);
+
+        // Open horizon baseline
+        ctx.strokeStyle = P.gridStrong; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(posX(0) - 40, baseY); ctx.lineTo(posX(n - 1) + 40, baseY); ctx.stroke();
+
+        // Luminous volumetric vertical light-blades
+        this.nextLogits.forEach((it, i) => {
+          const px = posX(i), pv = this.barVis[i], bh = Math.max(6, pv * maxH);
+          const isPick = i === this.pickedIdx, rgb = isPick ? P.cWarm : P.cPrimary;
+          const bw = Math.min(44, span / n - 14);
+          const grad = ctx.createLinearGradient(px, baseY - bh, px, baseY);
+          grad.addColorStop(0, rgba(rgb, isPick ? 0.95 : 0.72));
+          grad.addColorStop(1, rgba(rgb, 0.08));
+          ctx.fillStyle = grad; ctx.beginPath(); ctx.roundRect(px - bw * 0.5, baseY - bh, bw, bh, [10, 10, 2, 2]); ctx.fill();
+          glowDot(ctx, px, baseY - bh, isPick ? 5.2 : 3.0, rgb);
+
+          ctx.fillStyle = isPick ? P.warm : P.muted; ctx.font = '600 12px ui-monospace, Menlo, monospace'; ctx.textAlign = 'center';
+          ctx.fillText(`${(pv * 100).toFixed(0)}%`, px, baseY - bh - 12);
+          ctx.fillStyle = isPick ? P.warm : P.ink; ctx.font = `${isPick ? 700 : 500} 15px -apple-system, "PingFang SC", sans-serif`;
+          ctx.fillText(it.w, px, baseY + 26);
         });
-        ctx.restore();
       }
     },
     handleClick(mx, my, w, h) {
       if (this.sub !== 'attn') return;
-      const pw = Math.min(w - 40, 880), x0 = (w - pw) * 0.5, n = this.tokens.length;
-      const posX = i => x0 + 48 + (i / (n - 1)) * (pw - 96);
-      let best = -1, bd = 48;
-      for (let i = 0; i < n; i++) { const d = Math.abs(mx - posX(i)); if (d < bd) { bd = d; best = i; } }
-      if (best >= 0 && Math.abs(my - h * 0.54) < 60) { this.focusTok = best; AudioEngine.chime(best, 0.06, 0.8); }
+      const span = Math.min(w - 60, 860), n = this.tokens.length, posX = i => w * 0.5 - span * 0.5 + (i / (n - 1)) * span;
+      let best = -1, bd = 48; for (let i = 0; i < n; i++) { const d = Math.abs(mx - posX(i)); if (d < bd) { bd = d; best = i; } }
+      if (best >= 0 && Math.abs(my - h * 0.60) < 64) { this.focusTok = best; AudioEngine.chime(best, 0.06, 0.8); }
     }
   };
 
   // =========================================================================
-  // ACT IV — COMPUTER VISION: LIVE 3×3 CONVOLUTION + FEATURE PYRAMID
+  // ACT IV — 3D ISOMETRIC CONVOLUTION HOLOGRAM & SUSPENDED GLASS PYRAMID
   // =========================================================================
   const KERNELS = {
-    sobelX:  { name: '竖边缘 Sobel X', k: [[-1,0,1],[-2,0,2],[-1,0,1]], desc: '左右像素差越大越亮，专门抓竖线条' },
-    sobelY:  { name: '横边缘 Sobel Y', k: [[-1,-2,-1],[0,0,0],[1,2,1]], desc: '上下像素差越大越亮，专门抓横线条' },
-    laplace: { name: '轮廓 Laplacian', k: [[0,-1,0],[-1,4,-1],[0,-1,0]], desc: '四周减去中心，提取完整物体外轮廓' },
-    sharpen: { name: '锐化 Sharpen',   k: [[0,-1,0],[-1,5,-1],[0,-1,0]], desc: '放大局部对比，让细节更锋利清晰' },
-    blur:    { name: '柔化 Blur',      k: [[1,1,1],[1,1,1],[1,1,1]].map(r => r.map(v => +(v / 9).toFixed(2))), desc: '九宫格取平均，抹平噪点与毛刺' },
+    sobelX:  { name: '竖边缘 Sobel X', k: [[-1,0,1],[-2,0,2],[-1,0,1]], desc: '左右差值点亮竖直轮廓' },
+    sobelY:  { name: '横边缘 Sobel Y', k: [[-1,-2,-1],[0,0,0],[1,2,1]], desc: '上下差值点亮水平轮廓' },
+    laplace: { name: '轮廓 Laplacian', k: [[0,-1,0],[-1,4,-1],[0,-1,0]], desc: '四周减中心提取完整边界' },
+    sharpen: { name: '锐化 Sharpen',   k: [[0,-1,0],[-1,5,-1],[0,-1,0]], desc: '强化局部对比让细节锋利' },
+    blur:    { name: '柔化 Blur',      k: [[1,1,1],[1,1,1],[1,1,1]].map(r => r.map(v => +(v / 9).toFixed(2))), desc: '九宫格均值平滑噪点' },
   };
-  function makeProceduralCat(S = 20) {
+  function makeCat(S = 18) {
     const g = Array.from({ length: S }, () => new Array(S).fill(18));
-    // Sun in upper-right
     for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
-      if (Math.hypot(x - 16, y - 3.5) < 2.3) g[y][x] = 245;
-      if (y >= 17) g[y][x] = 95;
+      if (Math.hypot(x - 14.3, y - 3.2) < 2.1) g[y][x] = 248;
+      if (y >= 15) g[y][x] = 88;
+      const head = Math.hypot((x - 7.5) / 3.9, (y - 8.3) / 3.4) < 1;
+      const body = Math.hypot((x - 7.5) / 4.4, (y - 13.4) / 3.2) < 1;
+      const eL = (y >= 3 && y <= 6 && x >= 4 && x <= 6 && (y - 3) >= Math.abs(x - 4.8) * 1.1);
+      const eR = (y >= 3 && y <= 6 && x >= 9 && x <= 11 && (y - 3) >= Math.abs(x - 10.2) * 1.1);
+      if (head || body || eL || eR) g[y][x] = 216;
     }
-    // Cute cat head & body silhouette
-    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
-      const head = Math.hypot((x - 8.5) / 4.3, (y - 9.2) / 3.8) < 1;
-      const body = Math.hypot((x - 8.5) / 4.8, (y - 14.8) / 3.6) < 1;
-      const earL = (y >= 3 && y <= 7 && x >= 4 && x <= 7 && (y - 3) >= Math.abs(x - 5.3) * 1.1);
-      const earR = (y >= 3 && y <= 7 && x >= 10 && x <= 13 && (y - 3) >= Math.abs(x - 11.7) * 1.1);
-      if (head || body || earL || earR) g[y][x] = 212;
-    }
-    // Cat eyes & nose (high contrast!)
-    g[8][7] = 28; g[8][10] = 28; g[9][7] = 28; g[9][10] = 28; g[10][8] = 60; g[10][9] = 60;
+    g[7][6] = 24; g[7][9] = 24; g[8][6] = 24; g[8][9] = 24; g[9][7] = 56; g[9][8] = 56;
     return g;
   }
 
   const actCV = {
-    sub: 'conv', // 'conv' | 'pyr'
-    S: 20, img: makeProceduralCat(20), out: [],
-    kernelId: 'sobelX', scanPos: 0, scanAccum: 0, t: 0,
+    sub: 'conv', S: 18, img: makeCat(18), out: [], kernelId: 'sobelX', scanPos: 0, scanAccum: 0, t: 0,
     init() { this.setKernel('sobelX'); },
     setKernel(id) {
-      this.kernelId = id;
-      const k = KERNELS[id].k, S = this.S;
+      this.kernelId = id; const k = KERNELS[id].k, S = this.S;
       this.out = Array.from({ length: S }, () => new Array(S).fill(0));
       for (let y = 1; y < S - 1; y++) for (let x = 1; x < S - 1; x++) {
-        let sum = 0;
-        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) sum += this.img[y + dy][x + dx] * k[dy + 1][dx + 1];
-        this.out[y][x] = id === 'sobelX' || id === 'sobelY' || id === 'laplace' ? clamp(Math.abs(sum) * 0.65, 0, 255) : clamp(sum, 0, 255);
+        let sum = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) sum += this.img[y + dy][x + dx] * k[dy + 1][dx + 1];
+        this.out[y][x] = (id === 'sobelX' || id === 'sobelY' || id === 'laplace') ? clamp(Math.abs(sum) * 0.68, 0, 255) : clamp(sum, 0, 255);
       }
-      this.scanPos = 0;
-      const sel = document.getElementById('kernel-select'); if (sel) sel.value = id;
+      this.scanPos = 0; const sel = document.getElementById('kernel-select'); if (sel) sel.value = id;
     },
     step(dt) {
       this.t += dt;
       if (this.sub === 'conv') {
-        this.scanAccum += dt * 48;
-        const maxP = (this.S - 2) * (this.S - 2);
+        this.scanAccum += dt * 42; const maxP = (this.S - 2) * (this.S - 2);
         while (this.scanAccum >= 1) { this.scanAccum -= 1; this.scanPos = (this.scanPos + 1) % maxP; }
       }
     },
     render(ctx, w, h) {
-      const wide = w >= 768, offX = wide ? defShift * w * 0.16 : 0, offY = wide ? 0 : defShift * h * 0.12;
-      const scale = lerp(1, wide ? 0.78 : 0.70, defShift);
+      const wide = w >= 768;
+      const cx = w * 0.5 + (wide ? defShift * w * 0.165 : 0);
+      const cy = h * 0.51 + (wide ? -defShift * h * 0.02 : defShift * h * 0.14);
+      const sc = Math.min(w, h) * 0.168 * lerp(1, wide ? 0.78 : 0.66, defShift);
 
       if (this.sub === 'conv') {
-        const S = this.S, inner = S - 2;
-        const kx = 1 + (this.scanPos % inner), ky = 1 + Math.floor(this.scanPos / inner);
-        const gridPx = Math.min((w - 110) * 0.34, h * 0.44, 280) * scale;
-        const cell = gridPx / S;
-        const kBoxW = wide ? 124 * scale : 0;
-        const gap = wide ? 34 * scale : 18;
-        const totalW = gridPx * 2 + kBoxW + gap * (wide ? 2 : 1);
-        const xLeft = w * 0.5 - totalW * 0.5 + offX;
-        const yTop = h * 0.50 - gridPx * 0.5 + offY;
-        const xKernel = xLeft + gridPx + gap;
-        const xRight = wide ? xKernel + kBoxW + gap : xLeft + gridPx + gap;
+        // Genuine 3D Isometric Stacked Hologram! (Input slab -> Floating Kernel -> Output slab)
+        const S = this.S, inner = S - 2, kx = 1 + (this.scanPos % inner), ky = 1 + Math.floor(this.scanPos / inner);
+        const yaw = -0.58 + Math.sin(this.t * 0.25) * 0.12, pitch = 0.22;
+        const pr = (u, v, z) => proj3D(z, (v - 0.5) * 2.15 * -1, (u - 0.5) * 2.15, yaw, pitch, cx, cy, sc, 10.0);
 
-        // Draw input matrix
+        spotlight(ctx, cx, cy, Math.min(w, h) * 0.52, P.cPrimary, 0.15, 0.08);
+
+        // Slab 1 (Input 18x18 pixel matrix) at z = -1.75
+        const zIn = -1.75, zMid = 0.0, zOut = 1.75;
         for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
           const v = this.img[y][x];
-          ctx.fillStyle = isLight ? `rgb(${245 - v * 0.8},${240 - v * 0.8},${228 - v * 0.8})` : `rgb(${v * 0.85},${v * 0.90},${v})`;
-          ctx.fillRect(xLeft + x * cell, yTop + y * cell, cell - 0.6, cell - 0.6);
-        }
-        // Highlight 3x3 sliding window
-        ctx.strokeStyle = P.warm; ctx.lineWidth = 2.4;
-        ctx.strokeRect(xLeft + (kx - 1) * cell, yTop + (ky - 1) * cell, cell * 3, cell * 3);
-
-        // Output feature map (paints progressively up to scanPos!)
-        ctx.fillStyle = P.cardBg; ctx.fillRect(xRight, yTop, gridPx, gridPx);
-        for (let y = 1; y < S - 1; y++) for (let x = 1; x < S - 1; x++) {
-          const pIdx = (y - 1) * inner + (x - 1);
-          if (pIdx > this.scanPos) continue;
-          const v = this.out[y][x];
+          const p0 = pr(x / S, y / S, zIn), p1 = pr((x + 0.92) / S, y / S, zIn);
+          const p2 = pr((x + 0.92) / S, (y + 0.92) / S, zIn), p3 = pr(x / S, (y + 0.92) / S, zIn);
           ctx.fillStyle = isLight
-            ? `rgba(20, 108, 148, ${0.06 + (v / 255) * 0.92})`
-            : `rgb(${Math.round(v * 0.36)}, ${Math.round(v * 0.88)}, ${Math.round(v)})`;
-          ctx.fillRect(xRight + x * cell, yTop + y * cell, cell - 0.6, cell - 0.6);
+            ? `rgb(${Math.round(240 - v * 0.80)},${Math.round(234 - v * 0.78)},${Math.round(220 - v * 0.74)})`
+            : `rgba(${Math.round(v * 0.86)},${Math.round(v * 0.92)},${v},0.92)`;
+          ctx.beginPath(); ctx.moveTo(p0.sx, p0.sy); ctx.lineTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.lineTo(p3.sx, p3.sy); ctx.closePath(); ctx.fill();
         }
-        ctx.strokeStyle = P.primary; ctx.lineWidth = 2;
-        ctx.strokeRect(xRight + kx * cell, yTop + ky * cell, cell, cell);
+        // Highlight sliding 3x3 window on Input slab
+        const iw0 = pr((kx - 1) / S, (ky - 1) / S, zIn), iw1 = pr((kx + 2) / S, (ky - 1) / S, zIn);
+        const iw2 = pr((kx + 2) / S, (ky + 2) / S, zIn), iw3 = pr((kx - 1) / S, (ky + 2) / S, zIn);
+        ctx.strokeStyle = P.warm; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(iw0.sx, iw0.sy); ctx.lineTo(iw1.sx, iw1.sy); ctx.lineTo(iw2.sx, iw2.sy); ctx.lineTo(iw3.sx, iw3.sy); ctx.closePath(); ctx.stroke();
 
-        // Laser projection rays from kernel window to output pixel
-        ctx.save(); ctx.strokeStyle = P.warm; ctx.globalAlpha = 0.35; ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.moveTo(xLeft + (kx + 2) * cell, yTop + ky * cell); ctx.lineTo(xRight + kx * cell, yTop + ky * cell); ctx.stroke();
+        // Slab 3 (Output Feature Map) at z = +1.75
+        // Frame first
+        const of0 = pr(0, 0, zOut), of1 = pr(1, 0, zOut), of2 = pr(1, 1, zOut), of3 = pr(0, 1, zOut);
+        ctx.fillStyle = isLight ? 'rgba(252,250,244,0.65)' : 'rgba(12,20,38,0.55)';
+        ctx.beginPath(); ctx.moveTo(of0.sx, of0.sy); ctx.lineTo(of1.sx, of1.sy); ctx.lineTo(of2.sx, of2.sy); ctx.lineTo(of3.sx, of3.sy); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = rgba(P.cPrimary, 0.5); ctx.lineWidth = 1.2; ctx.stroke();
+        for (let y = 1; y < S - 1; y++) for (let x = 1; x < S - 1; x++) {
+          if ((y - 1) * inner + (x - 1) > this.scanPos) continue;
+          const v = this.out[y][x]; if (v < 8 && !isLight) continue;
+          const p0 = pr(x / S, y / S, zOut), p1 = pr((x + 0.92) / S, y / S, zOut);
+          const p2 = pr((x + 0.92) / S, (y + 0.92) / S, zOut), p3 = pr(x / S, (y + 0.92) / S, zOut);
+          ctx.fillStyle = isLight
+            ? `rgba(20,108,148,${0.06 + (v / 255) * 0.92})`
+            : `rgba(${Math.round(v * 0.35)},${Math.round(v * 0.88)},${v},0.94)`;
+          ctx.beginPath(); ctx.moveTo(p0.sx, p0.sy); ctx.lineTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.lineTo(p3.sx, p3.sy); ctx.closePath(); ctx.fill();
+        }
+
+        // Laser pyramid rays connecting Input 3x3 -> Floating Kernel -> Output Pixel!
+        const outP = pr((kx + 0.5) / S, (ky + 0.5) / S, zOut);
+        const kMid = pr(kx / S, ky / S, zMid);
+        ctx.save(); if (!isLight) ctx.globalCompositeOperation = 'lighter';
+        ctx.strokeStyle = rgba(P.cWarm, 0.42); ctx.lineWidth = 1.2;
+        [iw0, iw1, iw2, iw3].forEach(c => { ctx.beginPath(); ctx.moveTo(c.sx, c.sy); ctx.lineTo(outP.sx, outP.sy); ctx.stroke(); });
+        ctx.restore();
+        glowDot(ctx, outP.sx, outP.sy, 4.4, P.cPrimary);
+
+        // Floating glass 3×3 Kernel Badge in the center
+        const kern = KERNELS[this.kernelId];
+        ctx.fillStyle = P.cardBg; ctx.beginPath(); ctx.roundRect(kMid.sx - 44, kMid.sy - 44, 88, 88, 12); ctx.fill();
+        ctx.strokeStyle = P.warm; ctx.lineWidth = 1.5; ctx.stroke();
+        for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+          const wv = kern.k[r][c];
+          ctx.fillStyle = wv > 0 ? P.primary : (wv < 0 ? P.rose : P.muted);
+          ctx.font = '600 12px ui-monospace, Menlo, monospace'; ctx.textAlign = 'center';
+          ctx.fillText(String(wv), kMid.sx - 24 + c * 24, kMid.sy - 18 + r * 24);
+        }
+
+        // Clean floating labels
+        const lblIn = pr(0.5, -0.09, zIn), lblOut = pr(0.5, -0.09, zOut);
+        ctx.font = '600 13px -apple-system, "PingFang SC", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillStyle = P.ink; ctx.fillText('输入像素矩阵 (18×18)', lblIn.sx, lblIn.sy);
+        ctx.fillStyle = P.primary; ctx.fillText(kern.name, lblOut.sx, lblOut.sy);
+        if (defShift < 0.5) {
+          ctx.fillStyle = P.muted; ctx.font = '12px -apple-system, "PingFang SC", sans-serif';
+          ctx.fillText(`3×3 滑动卷积核 · ${kern.desc}`, cx, cy + sc * 1.48);
+        }
+      } else {
+        // Suspended 3D Tilted Translucent Glass Pyramid (4 layers receding along diagonal!)
+        const yaw = -0.46 + Math.sin(this.t * 0.25) * 0.12, pitch = 0.20;
+        const pr = (u, v, z) => proj3D(z, (v - 0.5) * 1.75 * -1, (u - 0.5) * 1.75, yaw, pitch, w * 0.5, h * 0.50, Math.min(w, h) * 0.185, 10.5);
+        const zs = [-2.25, -0.75, 0.75, 2.25];
+        const meta = [
+          { t: 'Layer 1 · 像素点', col: P.cPrimary },
+          { t: 'Layer 2 · 边缘线', col: P.cWarm },
+          { t: 'Layer 3 · 五官轮廓', col: P.cViolet },
+          { t: 'Layer 4 · 小猫 96%', col: P.cMint },
+        ];
+        spotlight(ctx, w * 0.5, h * 0.50, Math.min(w, h) * 0.56, P.cMint, 0.12, 0.06);
+
+        // Flowing neural light beams connecting layers
+        ctx.save(); if (!isLight) ctx.globalCompositeOperation = 'lighter';
+        for (let i = 0; i < 3; i++) {
+          for (let k = 0; k < 5; k++) {
+            const u = 0.2 + (k / 4) * 0.6, v = 0.25 + ((k * 7) % 5) * 0.12;
+            const a = pr(u, v, zs[i]), b = pr(0.5 + (u - 0.5) * 0.65, 0.5 + (v - 0.5) * 0.65, zs[i + 1]);
+            ctx.strokeStyle = rgba(meta[i + 1].col, 0.26); ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+            const ptT = (this.t * 0.65 + k * 0.2 + i * 0.3) % 1;
+            ctx.fillStyle = isLight ? rgba(meta[i + 1].col, 0.9) : '#fff';
+            ctx.beginPath(); ctx.arc(lerp(a.sx, b.sx, ptT), lerp(a.sy, b.sy, ptT), 2.3, 0, Math.PI * 2); ctx.fill();
+          }
+        }
         ctx.restore();
 
-        // Center 3x3 Kernel Matrix card (desktop)
-        const kern = KERNELS[this.kernelId];
-        if (wide) {
-          const ky0 = yTop + gridPx * 0.5 - kBoxW * 0.5;
-          ctx.fillStyle = P.cardBg; ctx.beginPath(); ctx.roundRect(xKernel, ky0, kBoxW, kBoxW, 14); ctx.fill();
-          ctx.strokeStyle = P.warm; ctx.lineWidth = 1.4; ctx.stroke();
-          const kc = (kBoxW - 16) / 3;
-          for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
-            const wv = kern.k[r][c];
-            ctx.fillStyle = wv > 0 ? P.primary : (wv < 0 ? P.rose : P.muted);
-            ctx.font = '600 13px ui-monospace, Menlo, monospace'; ctx.textAlign = 'center';
-            ctx.fillText(String(wv), xKernel + 8 + c * kc + kc * 0.5, ky0 + 8 + r * kc + kc * 0.6);
-          }
-          ctx.fillStyle = P.muted; ctx.font = '12px -apple-system, "PingFang SC", sans-serif';
-          ctx.fillText('3×3 卷积核', xKernel + kBoxW * 0.5, ky0 - 10);
-          ctx.fillText(`输出 ≈ ${Math.round(this.out[ky][kx])}`, xKernel + kBoxW * 0.5, ky0 + kBoxW + 18);
-        }
+        // Draw 4 translucent floating glass planes
+        zs.forEach((z, i) => {
+          const bob = Math.sin(this.t * 1.4 + i * 0.9) * 0.04;
+          const p0 = pr(0, bob, z), p1 = pr(1, bob, z), p2 = pr(1, 1 + bob, z), p3 = pr(0, 1 + bob, z);
+          ctx.fillStyle = isLight ? 'rgba(252,250,244,0.68)' : rgba(meta[i].col, 0.09);
+          ctx.beginPath(); ctx.moveTo(p0.sx, p0.sy); ctx.lineTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.lineTo(p3.sx, p3.sy); ctx.closePath(); ctx.fill();
+          ctx.strokeStyle = rgba(meta[i].col, 0.78); ctx.lineWidth = 1.6; ctx.stroke();
 
-        // Captions
-        ctx.fillStyle = P.ink; ctx.font = '600 13px -apple-system, "PingFang SC", sans-serif'; ctx.textAlign = 'left';
-        ctx.fillText('输入像素矩阵 (20×20 数字)', xLeft, yTop - 10);
-        ctx.fillText(`特征图：${kern.name}`, xRight, yTop - 10);
-        ctx.fillStyle = P.muted; ctx.font = '12px -apple-system, "PingFang SC", sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText(kern.desc, w * 0.5 + offX, yTop + gridPx + 26);
-      } else {
-        // 3D Layered Visual Feature Pyramid (CNN / ViT hierarchy)
-        const stages = [
-          { title: 'Layer 1 · 原始像素', sub: 'RGB 数字格子', col: P.muted, draw: 'pixels' },
-          { title: 'Layer 2 · 边缘线条', sub: '横/竖/斜轮廓', col: P.primary, draw: 'edges' },
-          { title: 'Layer 3 · 局部部件', sub: '耳朵 · 眼睛 · 圆形', col: P.warm, draw: 'parts' },
-          { title: 'Layer 4 · 语义识别', sub: '小猫 96% · 太阳 92%', col: P.mint, draw: 'label' },
-        ];
-        const totalW = Math.min(w - 50, 920), stepX = totalW / 4;
-        const xStart = (w - totalW) * 0.5 + stepX * 0.5, cy = h * 0.50;
-        const sSize = Math.min(130, stepX * 0.72);
-        stages.forEach((st, i) => {
-          const cx = xStart + i * stepX, bob = Math.sin(this.t * 1.4 + i * 0.9) * 6;
-          if (i < 3) {
-            ctx.strokeStyle = P.gridStrong; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]);
-            ctx.beginPath(); ctx.moveTo(cx + sSize * 0.52, cy + bob); ctx.lineTo(cx + stepX - sSize * 0.52, cy + Math.sin(this.t * 1.4 + (i + 1) * 0.9) * 6); ctx.stroke(); ctx.setLineDash([]);
-          }
-          ctx.save(); ctx.translate(cx, cy + bob);
-          ctx.fillStyle = P.cardBg; ctx.beginPath(); ctx.roundRect(-sSize * 0.5, -sSize * 0.5, sSize, sSize, 16); ctx.fill();
-          ctx.strokeStyle = st.col; ctx.lineWidth = 2; ctx.stroke();
-          if (st.draw === 'pixels') {
-            const c = sSize / 10;
-            for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
-              const v = this.img[y * 2 + 2][x * 2 + 2];
-              ctx.fillStyle = isLight ? `rgba(23,22,20,${v / 320})` : `rgba(220,235,255,${v / 280})`;
-              ctx.fillRect(-sSize * 0.4 + x * c, -sSize * 0.4 + y * c, c - 1, c - 1);
+          if (i === 0) {
+            for (let y = 0; y < 9; y++) for (let x = 0; x < 9; x++) {
+              const v = this.img[y * 2][x * 2]; const q = pr((x + 0.5) / 9, (y + 0.5) / 9 + bob, z);
+              ctx.fillStyle = rgba(P.cPrimary, 0.14 + (v / 255) * 0.78); ctx.beginPath(); ctx.arc(q.sx, q.sy, 3.2 * q.p, 0, Math.PI * 2); ctx.fill();
             }
-          } else if (st.draw === 'edges') {
-            ctx.strokeStyle = P.primary; ctx.lineWidth = 2.4;
-            ctx.beginPath(); ctx.moveTo(-28, -10); ctx.lineTo(-14, -30); ctx.lineTo(-2, -14); ctx.lineTo(14, -14); ctx.lineTo(26, -30); ctx.lineTo(32, -8); ctx.stroke();
-            ctx.beginPath(); ctx.arc(0, 8, 24, 0, Math.PI * 2); ctx.stroke();
-          } else if (st.draw === 'parts') {
-            ctx.strokeStyle = P.warm; ctx.lineWidth = 2.4;
-            ctx.beginPath(); ctx.moveTo(-26, -12); ctx.lineTo(-18, -32); ctx.lineTo(-6, -14); ctx.stroke();
-            ctx.beginPath(); ctx.moveTo(6, -14); ctx.lineTo(18, -32); ctx.lineTo(26, -12); ctx.stroke();
-            ctx.fillStyle = P.warm; ctx.beginPath(); ctx.arc(-12, 4, 5, 0, Math.PI * 2); ctx.arc(12, 4, 5, 0, Math.PI * 2); ctx.fill();
-            ctx.beginPath(); ctx.arc(30, -28, 9, 0, Math.PI * 2); ctx.fill();
+          } else if (i === 1) {
+            const c = [[0.25,0.6],[0.3,0.3],[0.45,0.45],[0.6,0.45],[0.75,0.3],[0.8,0.6],[0.5,0.8]].map(([u, v]) => pr(u, v + bob, z));
+            ctx.strokeStyle = P.warm; ctx.lineWidth = 2.4; ctx.beginPath(); c.forEach((q, k) => k === 0 ? ctx.moveTo(q.sx, q.sy) : ctx.lineTo(q.sx, q.sy)); ctx.closePath(); ctx.stroke();
+          } else if (i === 2) {
+            const e1 = pr(0.38, 0.48 + bob, z), e2 = pr(0.62, 0.48 + bob, z), sun = pr(0.78, 0.22 + bob, z);
+            glowDot(ctx, e1.sx, e1.sy, 4.2, P.cViolet); glowDot(ctx, e2.sx, e2.sy, 4.2, P.cViolet); glowDot(ctx, sun.sx, sun.sy, 6.2, P.cWarm);
           } else {
-            ctx.fillStyle = P.mint; ctx.font = '700 20px "Georgia", "Songti SC", serif'; ctx.textAlign = 'center';
-            ctx.fillText('小猫 96%', 0, -4);
-            ctx.fillStyle = P.warm; ctx.font = '600 13px ui-monospace, Menlo, monospace';
-            ctx.fillText('太阳 92%', 0, 20);
+            const c = pr(0.5, 0.5 + bob, z);
+            ctx.fillStyle = P.mint; ctx.font = '700 18px "Georgia", "Songti SC", serif'; ctx.textAlign = 'center'; ctx.fillText('小猫 96%', c.sx, c.sy - 2);
+            ctx.fillStyle = P.warm; ctx.font = '600 12px ui-monospace, Menlo, monospace'; ctx.fillText('太阳 92%', c.sx, c.sy + 18);
           }
-          ctx.restore();
-          ctx.fillStyle = P.ink; ctx.font = '600 13px -apple-system, "PingFang SC", sans-serif'; ctx.textAlign = 'center';
-          ctx.fillText(st.title, cx, cy + sSize * 0.5 + 26 + bob);
-          ctx.fillStyle = P.muted; ctx.font = '12px -apple-system, "PingFang SC", sans-serif';
-          ctx.fillText(st.sub, cx, cy + sSize * 0.5 + 44 + bob);
+          const lbl = pr(0.5, 1.15 + bob, z);
+          ctx.fillStyle = P.ink; ctx.font = '600 12.5px -apple-system, "PingFang SC", sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(meta[i].t, lbl.sx, lbl.sy);
         });
       }
     }
@@ -1182,27 +1224,27 @@
   const SHOTS = [
     { id: 'intro', title: '序幕', act: 0, dur: 6.0, isTitle: true,
       kicker: 'ANATOMY OF INTELLIGENCE · VOL. II · 02:27', main: '智能涌现', sub: '从学习率、泛化与自注意力，到机器如何「看见」世界。',
-      subs: [[0, 1, '欢迎来到第二卷：看懂大模型训练、机器学习与机器视觉的核心秘密。', 'Welcome to Vol. II: learning rates, generalization, LLMs, and computer vision.']],
+      subs: [[0, 1, '欢迎来到第二卷：用三维光影看懂学习率、大模型训练与机器视觉。', 'Welcome to Vol. II: learning rates, generalization, LLMs, and computer vision.']],
       enter() { actLR.sub = 'race'; actLR.reset(); }, direct() {} },
     { id: 'def_lr', title: '定义·学习率', act: 0, dur: 8.0, isDef: true,
       kicker: 'DEFINITION 01 · ACT I', main: '什么是学习率？',
       defCore: '定义：控制模型每一步「往误差最低点迈多大步子」的关键超参数（η）。',
       defAnalogy: '打个比方：就像下山时的步幅。步子太小天黑也走不到谷底；步子太大则会一脚踩空，在两侧山壁之间反复反弹。',
       defKey: '口诀：太小慢如蜗牛 · 刚好丝滑落地 · 太大发散爆炸',
-      subs: [[0, 1, '第一幕：学习率决定 AI 学得有多快、有多稳，是炼丹最重要的旋钮。', 'Act I — Learning rate controls how big a step the model takes each update.']],
+      subs: [[0, 1, '第一幕：学习率决定 AI 学得有多快、有多稳，是训练最重要的旋钮。', 'Act I — Learning rate controls how big a step the model takes each update.']],
       enter() { actLR.sub = 'race'; actLR.reset(); }, direct() {} },
     { id: 'lr_race', title: '三路对比', act: 0, dur: 11.5,
-      label: ['ACT I · SHOT 03', '学习率三路实测', 'w ← w − η · ∇L(w)', '红线发散 · 绿线最优 · 蓝线龟速'],
+      label: ['ACT I · SHOT 03', '学习率三路实测', 'w ← w − η · ∇L(w)', '蓝线龟速 · 绿线最优 · 红线撞壁火花'],
       subs: [
         [0, 0.5, '左侧蓝球步子太小（0.03），走了很久还在山腰缓缓爬行。', 'Too small (0.03): painfully slow progress down the valley.'],
-        [0.5, 1, '中间绿球恰到好处（0.22）；右侧红球步子太大（1.03），反复撞墙越跳越高。', 'Sweet spot (0.22) glides right in, while too large (1.03) bounces out of control.'],
+        [0.5, 1, '中间绿球恰到好处（0.22）；右侧红球步子太大（1.03），反复撞墙溅起火花。', 'Sweet spot (0.22) glides right in, while too large (1.03) sparks and diverges.'],
       ],
       enter() { actLR.sub = 'race'; actLR.reset(); }, direct() {} },
     { id: 'lr_sched', title: '余弦退火', act: 0, dur: 10.5,
-      label: ['ACT I · SHOT 04', 'Warmup + 余弦退火', '现代大模型标配策略', '前期热身探索，后期精细落地'],
+      label: ['ACT I · SHOT 04', 'Warmup + 余弦退火', '现代大模型标配策略', '前期热身探索，后期精细落入谷底'],
       subs: [
         [0, 0.5, '聪明的大模型不会固定步长：先用 Warmup 慢慢热身，避免开局剧烈震荡。', 'Modern LLMs warm up gently to avoid early instability.'],
-        [0.5, 1, '再按余弦曲线优雅减速，从大步探索无缝过渡到谷底微调。', 'Then cosine decay shrinks the step smoothly for razor-sharp convergence.'],
+        [0.5, 1, '再按余弦曲线优雅减速，带动右侧旋转漏斗里的光点稳稳收束。', 'Then cosine decay shrinks the step smoothly into razor-sharp convergence.'],
       ],
       enter() { actLR.sub = 'sched'; actLR.reset(); }, direct() {} },
     { id: 'def_fit', title: '定义·过拟合', act: 1, dur: 8.0, curtain: true, isDef: true,
@@ -1213,18 +1255,18 @@
       subs: [[0, 1, '第二幕：机器学习真正的难点不是记住过去，而是预测从未见过的新数据。', 'Act II — Real intelligence is generalizing to unseen test data, not memorizing.']],
       enter() { actFit.setDeg(3, false); }, direct() {} },
     { id: 'underfit', title: '欠拟合', act: 1, dur: 8.0,
-      label: ['ACT II · SHOT 06', '欠拟合 Underfitting', '1 次直线模型', '模型太简单，抓不住弯曲规律'],
+      label: ['ACT II · SHOT 06', '欠拟合 Underfitting', '1 次直线丝带', '模型太简单，抓不住弯曲规律'],
       subs: [[0, 1, '如果只用一条直线去拟合正弦波，练习题和新考题都会答得很差。', 'A rigid straight line misses the wave completely — high error on both sets.']],
       enter() { actFit.setDeg(1, false); }, direct() {} },
     { id: 'goodfit', title: '恰到好处', act: 1, dur: 8.5,
-      label: ['ACT II · SHOT 07', '泛化良好 Good Fit', '3 次多项式曲线', '抓住主规律，忽略随机噪声'],
-      subs: [[0, 1, '3 次曲线恰到好处：贴合真实虚线，蓝色训练误差与橙色考试误差都很低。', 'Degree 3 captures the true curve cleanly while ignoring random noise.']],
+      label: ['ACT II · SHOT 07', '泛化良好 Good Fit', '3 次液态曲线', '抓住主规律，忽略随机噪声'],
+      subs: [[0, 1, '3 次丝带恰到好处：贴合真实虚线，橙色考试点的残差光柱非常短小。', 'Degree 3 captures the true curve cleanly with minimal test residuals.']],
       enter() { actFit.setDeg(3, false); }, direct() {} },
     { id: 'overfit', title: '过拟合与正则化', act: 1, dur: 11.0,
-      label: ['ACT II · SHOT 08', '过拟合 → L2 正则化', '10 次高频扭曲 vs 权重衰减', '把疯狂曲线拉回理性'],
+      label: ['ACT II · SHOT 08', '过拟合 → L2 正则化', '10 次高频抖动 vs 权重衰减', '赤红残差光幕被平滑拉回'],
       subs: [
-        [0, 0.52, '10 次曲线为了穿过每一个蓝点疯狂抖动，练习误差近乎 0，考试误差却暴涨！', 'Degree 10 memorizes every training point — but test error explodes!'],
-        [0.52, 1, '开启 L2 正则化给参数轻踩刹车，狂躁的曲线瞬间回归平滑优雅。', 'Turning on L2 regularization gently tames the wild curve back to the truth.'],
+        [0, 0.52, '10 次曲线为了穿过每一个蓝点疯狂抖动，赤红残差光幕瞬间暴涨！', 'Degree 10 memorizes every training point — flaring huge crimson test errors!'],
+        [0.52, 1, '开启 L2 正则化给参数轻踩刹车，狂躁的丝带如呼吸般恢复平滑。', 'Turning on L2 regularization gently exhales the wild wave back to truth.'],
       ],
       enter() { actFit.setDeg(10, false); this._l2 = false; },
       direct(p) { if (p > 0.52 && !this._l2) { this._l2 = true; actFit.setDeg(10, true); } } },
@@ -1232,47 +1274,47 @@
       kicker: 'DEFINITION 03 · ACT III', main: '大模型到底在训练什么？',
       defCore: '定义：本质只有一件事——读完前文，精准预测「下一个词」的概率。',
       defAnalogy: '打个比方：就像超强的文字接龙高手。通过万亿字的接龙练习，它自然学会了语法、逻辑、代码与世界知识。',
-      defKey: '三大核心：词元空间 → 自注意力 → 概率采样',
+      defKey: '三大核心：词元星云 → 自注意力 → 温度采样',
       subs: [[0, 1, '第三幕：揭开 ChatGPT 等大语言模型的训练骨架——其实优雅得惊人。', 'Act III — Unpacking the three pillars behind modern large language models.']],
       enter() { actLLM.sub = 'tok'; }, direct() {} },
-    { id: 'llm_tok', title: '词元与语义空间', act: 2, dur: 9.0,
-      label: ['ACT III · SHOT 10', '词元化与嵌入 Embedding', '把文字变成空间坐标', '意思相近的词彼此靠近'],
-      subs: [[0, 1, '模型先把词语变成高维数字坐标：小猫靠近小狗，且国王减男人加女人恰好指向王后。', 'Words become vectors where similar meanings cluster and analogies form parallels.']],
+    { id: 'llm_tok', title: '词元星云', act: 2, dur: 9.0,
+      label: ['ACT III · SHOT 10', '词元化与嵌入星云', '3D 语义坐标空间', '意思相近的词聚集在一起'],
+      subs: [[0, 1, '词语化作旋转星云中的光点：小猫靠近小狗，国王减男人加女人恰好指向王后。', 'Words become glowing stars where similar meanings cluster and analogies run parallel.']],
       enter() { actLLM.sub = 'tok'; }, direct() {} },
     { id: 'llm_attn', title: '自注意力机制', act: 2, dur: 11.5,
-      label: ['ACT III · SHOT 11', '自注意力 Self-Attention', 'Softmax(QKᵀ / √d)', '让每个词回头看最相关的词'],
+      label: ['ACT III · SHOT 11', '自注意力 Self-Attention', 'Softmax(QKᵀ / √d)', '金色光束连接上下文'],
       subs: [
-        [0, 0.52, '读到「因为它很软」时，注意力弧线让「它」一眼锁定 56% 权重指向前文的「垫子」。', 'Self-attention links the pronoun “it” directly back to “mat” with 56% weight.'],
-        [0.52, 1, '切换到「软」，同样高亮指向「垫子」——这就是 Transformer 理解上下文的魔法。', 'Shifting focus to “soft” highlights “mat” again — the secret of context understanding.'],
+        [0, 0.52, '读到「因为它很软」时，金色光流让「它」一眼锁定 56% 权重指向「垫子」。', 'Golden photon beams link “it” straight back to “mat” with 56% weight.'],
+        [0.52, 1, '切换到「软」，同样高亮指向「垫子」——这就是 Transformer 理解语境的魔法。', 'Shifting focus to “soft” illuminates “mat” again — the secret of context.'],
       ],
       enter() { actLLM.sub = 'attn'; actLLM.focusTok = 7; this._sw = false; },
       direct(p) { if (p > 0.52 && !this._sw) { this._sw = true; actLLM.focusTok = 9; } } },
     { id: 'llm_temp', title: '温度与概率采样', act: 2, dur: 10.5,
       label: ['ACT III · SHOT 12', '下一个词与温度 T', 'Softmax(logits / T)', '低温严谨 · 高温有创意'],
       subs: [
-        [0, 0.5, '温度 T 较低（0.25）时，模型几乎永远挑概率最高的词，回答稳重却容易重复。', 'Low temperature sharpens the peak — safe, deterministic, sometimes repetitive.'],
-        [0.5, 1, '温度升高（1.85）后概率拉平，小众词也有机会登场，让回答更具创造力。', 'High temperature flattens probabilities, letting surprising creative words appear.'],
+        [0, 0.5, '温度较低（0.25）时能量集中在一根主光柱，回答稳重却容易重复。', 'Low temperature focuses energy on one tall blade — safe yet predictable.'],
+        [0.5, 1, '温度升高（1.85）后群柱缓缓抬升，小众词也有机会被点亮，充满创意。', 'High temperature lifts the whole spectrum, inviting creative surprises.'],
       ],
       enter() { actLLM.sub = 'temp'; actLLM.temp = 0.25; },
       direct(p) { actLLM.temp = lerp(0.25, 1.85, easeCubic(p)); document.getElementById('temp-slider').value = actLLM.temp.toFixed(2); document.getElementById('temp-val').textContent = actLLM.temp.toFixed(2); } },
     { id: 'def_cv', title: '定义·机器视觉', act: 3, dur: 8.0, curtain: true, isDef: true,
       kicker: 'DEFINITION 04 · ACT IV', main: '机器怎么「看见」图片？',
       defCore: '定义：电脑眼里没有猫，只有一格格 0~255 的亮度数字矩阵。',
-      defAnalogy: '打个比方：卷积核就像一块 3×3 的特征放大镜，在数字矩阵上逐格滑动，专门找竖线、横线与轮廓。',
-      defKey: '视觉理解 = 像素数字 × 卷积扫图 × 层层抽象',
-      subs: [[0, 1, '第四幕：走进机器视觉，看看电脑如何从一堆枯燥数字里认出一只小猫。', 'Act IV — How computers turn grids of raw numbers into visual understanding.']],
+      defAnalogy: '打个比方：卷积核就像一块悬浮在空中的 3×3 特征放大镜，通过激光投射把像素逐格翻译成竖线、横线与轮廓。',
+      defKey: '视觉理解 = 像素矩阵 × 卷积激光 × 玻璃金字塔',
+      subs: [[0, 1, '第四幕：走进机器视觉，看看电脑如何从立体数字矩阵里认出一只小猫。', 'Act IV — How computers project raw pixel grids into visual understanding.']],
       enter() { actCV.sub = 'conv'; actCV.setKernel('sobelX'); }, direct() {} },
-    { id: 'cv_conv', title: '卷积核扫图', act: 3, dur: 12.0,
-      label: ['ACT IV · SHOT 14', '实时 3×3 卷积扫描', '左侧原图 × 卷积核 = 右侧特征图', '竖边缘 → 轮廓提取'],
+    { id: 'cv_conv', title: '3D 卷积扫图', act: 3, dur: 12.0,
+      label: ['ACT IV · SHOT 14', '3D 激光卷积扫描', '输入像素 × 悬浮卷积核 = 特征图', '竖边缘 → 轮廓提取'],
       subs: [
-        [0, 0.52, '金色 3×3 窗口逐格滑动，把像素与权重相乘相加，立刻点亮了小猫的竖直轮廓。', 'The sliding 3×3 kernel multiplies and sums values to light up vertical edges.'],
-        [0.52, 1, '换成 Laplacian 轮廓核，整只小猫与太阳的完整边界瞬间浮现在右侧特征图上。', 'Switching to a Laplacian kernel instantly outlines the entire cat and sun.'],
+        [0, 0.52, '金色激光束穿过悬浮的 3×3 卷积核，在右侧透明平面上逐格点亮竖直边缘。', 'Golden rays project through the floating 3×3 kernel, lighting vertical edges.'],
+        [0.52, 1, '换成 Laplacian 轮廓核，整只小猫与太阳的完整边界瞬间浮现在空中。', 'Switching to Laplacian outlines the entire cat and sun in crisp cyan light.'],
       ],
       enter() { actCV.sub = 'conv'; actCV.setKernel('sobelX'); this._sw = false; },
       direct(p) { if (p > 0.52 && !this._sw) { this._sw = true; actCV.setKernel('laplace'); } } },
-    { id: 'cv_pyr', title: '特征金字塔', act: 3, dur: 9.5,
-      label: ['ACT IV · SHOT 15', '视觉特征金字塔', '从像素到语义识别', '底层看线条，高层认物体'],
-      subs: [[0, 1, '深度视觉网络层层堆叠：从像素到边缘，再到耳朵眼睛，最终自信认出「小猫 96%」。', 'Stacked layers build meaning step by step — pixels, edges, parts, whole objects.']],
+    { id: 'cv_pyr', title: '玻璃特征金字塔', act: 3, dur: 9.5,
+      label: ['ACT IV · SHOT 15', '3D 视觉特征金字塔', '悬浮玻璃层级抽象', '底层看像素，高层认物体'],
+      subs: [[0, 1, '光流穿过四层悬浮玻璃：从像素到边缘，再到五官，最终自信认出「小猫 96%」。', 'Light carries meaning across four glass layers — from pixels to “Cat 96%”.']],
       enter() { actCV.sub = 'pyr'; }, direct() {} },
     { id: 'outro', title: '尾声', act: 0, dur: 6.5, curtain: true, isOutro: true,
       kicker: 'FINALE · ANATOMY OF INTELLIGENCE', main: '从数学到理解',
@@ -1283,9 +1325,6 @@
   const TOTAL_DUR = SHOTS.reduce((a, s) => a + s.dur, 0);
   const SHOT_STARTS = []; let _ac = 0; SHOTS.forEach(s => { SHOT_STARTS.push(_ac); _ac += s.dur; });
 
-  // =========================================================================
-  // DIRECTOR, UI & MAIN LOOP
-  // =========================================================================
   let mode = 'cinema', currentAct = 0, shotIdx = 0, shotElapsed = 0, paused = true, showSubs = true;
   let defShift = 0, curSubKey = '', subTimer = null, curtainTimer = null;
 
@@ -1345,7 +1384,6 @@
       }
       inter.classList.remove('off');
     } else { inter.classList.add('off'); inter.classList.remove('def-mode'); }
-
     const cl = document.getElementById('corner-label');
     if (mode === 'cinema' && shot.label) {
       document.getElementById('corner-kicker').textContent = shot.label[0];
@@ -1366,13 +1404,12 @@
     document.getElementById('temp-ctrl').classList.toggle('hidden', actLLM.sub !== 'temp');
     document.getElementById('cv-tab-conv').classList.toggle('btn-active', actCV.sub === 'conv');
     document.getElementById('cv-tab-pyr').classList.toggle('btn-active', actCV.sub === 'pyr');
-    const cl = document.getElementById('corner-label');
     const names = ['学习率与调度', '过拟合与正则化', '大模型原理', '机器视觉卷积'];
     document.getElementById('corner-kicker').textContent = `FREE EXPLORE · ACT ${['I','II','III','IV'][currentAct]}`;
     document.getElementById('corner-title').textContent = names[currentAct];
     document.getElementById('corner-formula').textContent = '';
     document.getElementById('corner-note').textContent = '自由调整下方控件实时观察变化';
-    cl.style.opacity = '1';
+    document.getElementById('corner-label').style.opacity = '1';
   }
   function updateSubs() {
     const shot = SHOTS[shotIdx], p = clamp(shotElapsed / shot.dur, 0, 1);
@@ -1392,7 +1429,6 @@
     }
   }
 
-  // Canvas & resize
   const canvas = document.getElementById('stage'), ctx = canvas.getContext('2d');
   let viewW = 1200, viewH = 800;
   function resize() {
@@ -1404,7 +1440,6 @@
   window.addEventListener('resize', resize);
   window.addEventListener('themechange', refreshTheme);
 
-  // Controls binding
   const toggleTheme = () => { const l = document.documentElement.classList.toggle('light'); document.getElementById('icon-theme').textContent = l ? '☾' : '☀'; refreshTheme(); };
   document.getElementById('btn-theme').onclick = toggleTheme;
   document.getElementById('btn-hero-play').onclick = () => { setPaused(false); goToShot(1, false); };
@@ -1459,8 +1494,7 @@
     else if (e.key.toLowerCase() === 'r' && mode === 'cinema') { setPaused(false); goToShot(0, false); }
   });
 
-  // Ambient dust
-  const dust = Array.from({ length: 42 }, () => ({ x: Math.random(), y: Math.random(), r: 0.7 + Math.random() * 1.4, vx: (Math.random() - 0.5) * 0.007, vy: -0.003 - Math.random() * 0.007, a: 0.14 + Math.random() * 0.30 }));
+  const dust = Array.from({ length: 52 }, () => ({ x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 1.4, vx: (Math.random() - 0.5) * 0.008, vy: -0.003 - Math.random() * 0.008, a: 0.14 + Math.random() * 0.34 }));
 
   let lastT = performance.now();
   function frame(now) {
@@ -1488,10 +1522,9 @@
       else actCV.step(dt);
     }
 
-    // Background gradient + ambient particles
-    const bg = ctx.createRadialGradient(viewW * 0.5, viewH * 0.48, 0, viewW * 0.5, viewH * 0.5, Math.max(viewW, viewH) * 0.78);
+    const bg = ctx.createRadialGradient(viewW * 0.5, viewH * 0.48, 0, viewW * 0.5, viewH * 0.5, Math.max(viewW, viewH) * 0.8);
     bg.addColorStop(0, P.bg1); bg.addColorStop(1, P.bg0); ctx.fillStyle = bg; ctx.fillRect(0, 0, viewW, viewH);
-    ctx.fillStyle = isLight ? 'rgba(60,48,34,0.22)' : 'rgba(200,220,255,0.48)';
+    ctx.fillStyle = isLight ? 'rgba(60,48,34,0.22)' : 'rgba(200,224,255,0.52)';
     for (const m of dust) { m.x = (m.x + m.vx * dt + 1) % 1; m.y = (m.y + m.vy * dt + 1) % 1; ctx.globalAlpha = m.a; ctx.beginPath(); ctx.arc(m.x * viewW, m.y * viewH, m.r, 0, Math.PI * 2); ctx.fill(); }
     ctx.globalAlpha = 1;
 
